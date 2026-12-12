@@ -1,0 +1,3398 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Benz ICT" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <title>Benz Integrate ICT — Hub Showcase & Executive Portal</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #090d16;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.09) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.06) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: #f1f5f9;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.38);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.52), rgba(15, 23, 42, 0.78));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-1px);
+      border-color: rgba(59, 130, 246, 0.35);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.48);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prompt-var {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 0 5px;
+      border-radius: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8em;
+      font-weight: 600;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(9, 13, 22, 0.85);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(71, 85, 105, 0.55);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(59, 130, 246, 0.65);
+    }
+
+    /* ===================================================================== */
+    /* HALF-A5 PORTRAIT CENTERED RECEIPT PRINT ENGINE (148mm x 210mm)        */
+    /* ===================================================================== */
+    @media print {
+      @page {
+        size: A5 portrait;
+        margin: 0;
+      }
+
+      body.printing-receipt {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 148mm !important;
+        height: 210mm !important;
+      }
+
+      body.printing-receipt * {
+        visibility: hidden;
+      }
+
+      body.printing-receipt #receiptPrintWrapper,
+      body.printing-receipt #receiptPrintArea,
+      body.printing-receipt #receiptPrintArea * {
+        visibility: visible !important;
+      }
+
+      body.printing-receipt #receiptPrintWrapper {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 148mm !important;
+        height: 210mm !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: #ffffff !important;
+        z-index: 99999 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      body.printing-receipt #receiptPrintArea {
+        width: 112mm !important;
+        max-height: 105mm !important;
+        padding: 4.5mm 5mm !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1.5px solid #0f172a !important;
+        border-radius: 3mm !important;
+        box-shadow: none !important;
+        font-size: 8.5pt !important;
+        line-height: 1.25 !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+      }
+
+      body.printing-receipt #receiptPrintArea h3 {
+        color: #0f172a !important;
+        font-size: 11pt !important;
+        margin: 0 !important;
+      }
+
+      body.printing-receipt #receiptPrintArea p,
+      body.printing-receipt #receiptPrintArea span {
+        color: #0f172a !important;
+      }
+
+      body.printing-receipt #receiptPrintArea .rec-muted {
+        color: #475569 !important;
+      }
+
+      body.printing-receipt #receiptPrintArea .rec-box {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 1.8mm 2.5mm !important;
+        color: #0f172a !important;
+      }
+
+      body.printing-receipt #receiptPrintArea .rec-divider {
+        border-color: #64748b !important;
+      }
+
+      body.printing-receipt #recAmount {
+        font-size: 12pt !important;
+        color: #0f172a !important;
+      }
+
+      body.printing-receipt #recLogoImg {
+        width: 11mm !important;
+        height: 11mm !important;
+      }
+
+      body.printing-report .no-print {
+        display: none !important;
+      }
+      body.printing-report {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans selection:bg-blue-500/30 selection:text-blue-200">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[120] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ======================================================================= -->
+  <!-- 1. PUBLIC VISITOR LANDING & EXECUTED JOBS SHOWCASE (#visitorView)       -->
+  <!-- ======================================================================= -->
+  <section id="visitorView" class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 glass-panel border-b border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <img id="pubBrandLogo" alt="Benz Integrate ICT Logo" class="w-10 h-10 rounded-xl object-cover bg-slate-900 border border-slate-700/70 shadow-lg shadow-blue-500/20 shrink-0" />
+          <div class="min-w-0">
+            <h1 id="pubBizName" class="text-sm sm:text-base font-extrabold text-white truncate">Benz Integrate ICT</h1>
+            <p id="pubTagline" class="text-[11px] text-emerald-400 truncate">(One PC variety solution) — Your Technology Partner... Always!</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <button
+            id="pwaInstallBtn"
+            onclick="promptPwaInstall()"
+            class="hidden px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-bold inline-flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Install App</span>
+          </button>
+
+          <a
+            id="pubQuickCall"
+            href="tel:07087079099"
+            class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-mono text-slate-200 transition"
+          >
+            <i data-lucide="phone-call" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span id="pubPhoneText">07087079099</span>
+          </a>
+
+          <button
+            onclick="openLoginModal()"
+            class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-500 hover:to-emerald-500 text-white text-xs font-bold shadow-lg shadow-blue-600/25 inline-flex items-center gap-1.5 transition"
+          >
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span>Staff / Admin Login</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-8 glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden flex flex-col justify-between">
+          <div class="absolute -top-24 -right-24 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-xs font-semibold text-emerald-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Gbajimba, Guma LGA • Benue State
+            </span>
+
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+              Complete ICT, Publishing, Portal & Digital Solutions Under One Roof.
+            </h2>
+
+            <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+              From examination typesetting, printing, lamination, and JAMB/Post-UTME services to graphics design, computer maintenance, websites, and agentic AI workflows.
+            </p>
+          </div>
+
+          <div class="relative z-10 pt-6 mt-6 border-t border-slate-800/80 flex flex-wrap items-center gap-3">
+            <a
+              id="heroWhatsAppBtn"
+              href="https://wa.me/2347087079099?text=Hello%20Benz%20Integrate%20ICT%2C%20I%20need%20assistance%20with%20an%20ICT%20service."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/25 inline-flex items-center gap-2 transition"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Chat on WhatsApp</span>
+            </a>
+
+            <a
+              id="heroCallBtn"
+              href="tel:07087079099"
+              class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition"
+            >
+              <i data-lucide="phone" class="w-4 h-4 text-blue-400"></i>
+              <span>Call 07087079099</span>
+            </a>
+
+            <a
+              href="#servicesSection"
+              class="px-4 py-3 rounded-xl text-slate-300 hover:text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition"
+            >
+              <span>Explore 16 Services</span>
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Hub Location</span>
+              <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i>
+            </div>
+
+            <p id="pubAddress" class="text-sm font-semibold text-white leading-relaxed">
+              Usuwe shops Local Government Secretariat street, Godon's house Gbajimba, Guma LGA, Benue State.
+            </p>
+
+            <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/90 space-y-2 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">Direct Line</span>
+                <span id="pubPhoneCard" class="font-mono font-bold text-emerald-300">07087079099</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">Service Scope</span>
+                <span class="font-semibold text-blue-300">16 Core ICT Lines</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">Turnaround</span>
+                <span class="font-semibold text-slate-200">Fast & Reliable</span>
+              </div>
+            </div>
+          </div>
+
+          <button
+            onclick="openLoginModal()"
+            class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center gap-2 transition"
+          >
+            <i data-lucide="lock" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span>Open Workspace Login</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STRUCTURED 16 CORE SERVICES TABLE -->
+      <section id="servicesSection" class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Art-Directed Catalog • 4 Practice Tracks</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">All 16 Core ICT Services</h3>
+          </div>
+          <p class="text-xs text-slate-400">Filter completed jobs by service or click <strong class="text-emerald-300">Enquire</strong> on WhatsApp</p>
+        </div>
+
+        <div class="glass-panel rounded-3xl overflow-hidden border border-slate-800/90">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-900/90 border-b border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <th class="py-3.5 px-4 w-14">#</th>
+                  <th class="py-3.5 px-4">Practice Track</th>
+                  <th class="py-3.5 px-4">Service Offering</th>
+                  <th class="py-3.5 px-4">Scope & Deliverable</th>
+                  <th class="py-3.5 px-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="visitorServicesTableBody" class="divide-y divide-slate-800/70 text-xs"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="showcaseSection" class="space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Verified Delivery</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Executed Jobs Showcase</h3>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="relative">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5"></i>
+              <input
+                type="text"
+                id="publicJobSearch"
+                oninput="renderPublicShowcase()"
+                placeholder="Search completed works..."
+                class="pl-8 pr-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <select
+              id="publicJobCategory"
+              onchange="renderPublicShowcase()"
+              class="px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-slate-200 focus:outline-none focus:border-blue-500"
+            >
+              <option value="ALL">All 16 Services</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="publicJobsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+    </main>
+
+    <footer class="glass-panel border-t border-slate-800/80 py-5 px-4 sm:px-8 text-xs text-slate-400">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span id="pubFooterBrand">© Benz Integrate ICT • Gbajimba, Guma LGA, Benue State</span>
+        <span class="font-mono text-[11px] text-slate-500">One PC Variety Solution</span>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- 2. EMAIL & PASSWORD AUTHENTICATION GATEWAY (#loginModal)                -->
+  <!-- ======================================================================= -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-panel rounded-3xl w-full max-w-lg p-6 sm:p-8 relative overflow-hidden border border-slate-700/90 my-auto">
+      <div class="absolute -top-24 -right-24 w-52 h-52 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-52 h-52 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <div class="flex items-start justify-between gap-3 mb-5">
+          <div class="flex items-center gap-3">
+            <img id="loginBrandLogo" alt="Logo" class="w-11 h-11 rounded-2xl object-cover bg-slate-900 border border-slate-700 shadow-lg" />
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Portal Sign-In</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-white">Benz Integrate ICT</h2>
+            </div>
+          </div>
+          <button onclick="closeLoginModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-900/90 border border-slate-800 mb-5">
+          <button type="button" id="roleTabAdmin" onclick="setLoginRoleHint('Admin')" class="py-2 px-3 rounded-xl text-xs font-bold bg-blue-600 text-white transition flex items-center justify-center gap-1.5">
+            <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+            <span>Admin Sign-In</span>
+          </button>
+          <button type="button" id="roleTabStaff" onclick="setLoginRoleHint('Staff')" class="py-2 px-3 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5">
+            <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+            <span>Staff Sign-In</span>
+          </button>
+        </div>
+
+        <p id="loginRoleHelper" class="text-xs text-slate-400 mb-4">
+          Once signed in with network, your session stays active across app restarts & offline periods until you click <strong class="text-slate-200">Sign Out</strong>.
+        </p>
+
+        <form id="authLoginForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+              Apps Script Web App URL <span class="text-slate-500 normal-case font-normal">(saved locally)</span>
+            </label>
+            <div class="relative">
+              <i data-lucide="link" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+              <input type="url" id="loginApiUrl" placeholder="Paste your deployed /exec endpoint URL..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Account Email</label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+              <input type="email" id="loginEmail" required placeholder="name@benzintegrateict.com" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Password</label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+              <input type="password" id="loginPassword" required placeholder="Enter your password" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-900/75 border border-slate-800">
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+              <div>
+                <p class="text-xs font-semibold text-slate-200">Offline / Demo Sandbox Mode</p>
+                <p class="text-[11px] text-slate-400">Preview with sample ICT data without backend URL</p>
+              </div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="loginSandbox" class="sr-only peer" />
+              <div class="w-11 h-6 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <button type="button" onclick="returnToVisitorView()" class="px-4 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 text-xs font-semibold inline-flex items-center gap-1.5 transition">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+              <span>Visitor Showcase</span>
+            </button>
+
+            <button type="submit" id="loginSubmitBtn" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-500 hover:to-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-blue-600/25 inline-flex items-center justify-center gap-2 transition">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              <span>Sign In to Workspace</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 3. AUTHENTICATED WORKSPACE SHELL                                        -->
+  <!-- ======================================================================= -->
+  <div id="appShell" class="hidden min-h-screen flex flex-col lg:flex-row">
+
+    <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 glass-panel border-r border-slate-800/80 z-30 no-print">
+      <div class="p-5 border-b border-slate-800/80 flex items-center gap-3">
+        <img id="sidebarBrandLogo" alt="Logo" class="w-10 h-10 rounded-xl object-cover bg-slate-900 border border-slate-700 shadow-md shrink-0" />
+        <div class="min-w-0">
+          <h2 id="sidebarBizName" class="text-sm font-extrabold text-white truncate">Benz Integrate ICT</h2>
+          <p id="sidebarUserBadge" class="text-[11px] font-medium text-emerald-400 truncate">Admin • Main ICT Hub</p>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-3.5 space-y-1 overflow-y-auto">
+        <button onclick="switchWorkspaceTab('dashboard')" data-ws-nav="dashboard" class="ws-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition text-left bg-blue-600/20 text-blue-300 border border-blue-500/30">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Executive Overview</span>
+        </button>
+
+        <button onclick="switchWorkspaceTab('reports')" data-ws-nav="reports" data-admin-only="true" class="ws-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition text-left">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-400"></i>
+          <span>Weekly BI & Reports</span>
+        </button>
+
+        <button onclick="switchWorkspaceTab('cashbook')" data-ws-nav="cashbook" class="ws-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition text-left">
+          <span class="flex items-center gap-3">
+            <i data-lucide="book-open-check" class="w-4 h-4"></i>
+            <span>5-Col Cashbook</span>
+          </span>
+          <span id="sidebarQueueBadge" class="hidden px-2 py-0.5 text-[10px] font-mono font-bold rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">0</span>
+        </button>
+
+        <button onclick="switchWorkspaceTab('showcase')" data-ws-nav="showcase" class="ws-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition text-left">
+          <i data-lucide="award" class="w-4 h-4 text-emerald-400"></i>
+          <span>Showcase Manager</span>
+        </button>
+
+        <button onclick="switchWorkspaceTab('vault')" data-ws-nav="vault" class="ws-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition text-left">
+          <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+          <span>Works & Drive Vault</span>
+        </button>
+
+        <button onclick="switchWorkspaceTab('prompts')" data-ws-nav="prompts" class="ws-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition text-left">
+          <i data-lucide="terminal-square" class="w-4 h-4"></i>
+          <span>AI Prompt Vault</span>
+        </button>
+
+        <button onclick="switchWorkspaceTab('staff')" data-ws-nav="staff" data-admin-only="true" class="ws-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition text-left">
+          <i data-lucide="users-cog" class="w-4 h-4 text-blue-400"></i>
+          <span>Staff Accounts</span>
+        </button>
+      </nav>
+
+      <div class="p-3.5 border-t border-slate-800/80 space-y-1.5">
+        <button onclick="returnToVisitorView()" class="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
+          <i data-lucide="globe" class="w-4 h-4 text-emerald-400"></i>
+          <span>View Public Showcase</span>
+        </button>
+        <button onclick="openSettingsModal()" class="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span>Logo & Connection Settings</span>
+        </button>
+        <button onclick="logoutPortal()" class="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="flex-1 lg:pl-72 flex flex-col min-h-screen pb-20 lg:pb-8">
+      <header class="sticky top-0 z-20 glass-panel border-b border-slate-800/80 px-4 sm:px-8 py-3.5 no-print">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img id="mobileHeaderLogo" alt="Logo" class="lg:hidden w-9 h-9 rounded-xl object-cover bg-slate-900 border border-slate-700 shrink-0" />
+            <div class="min-w-0">
+              <h1 id="wsPageTitle" class="text-base sm:text-lg font-bold text-white truncate">Executive Overview</h1>
+              <p id="wsUserSubtitle" class="text-[11px] text-slate-400 truncate">Signed in</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="isoWeekBadge" class="px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700/80 text-xs font-mono font-semibold text-blue-300 flex items-center gap-1.5">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-blue-400"></i>
+              <span>2026-W50</span>
+            </span>
+
+            <button
+              id="syncQueueBtn"
+              onclick="syncOfflineQueue()"
+              class="hidden px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-semibold text-amber-300 flex items-center gap-1.5 transition"
+            >
+              <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+              <span>Queued (<span id="queueCountText">0</span>) • Sync</span>
+            </button>
+
+            <div id="networkStatusBadge" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs font-semibold text-emerald-300 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Online</span>
+            </div>
+
+            <button
+              onclick="refreshAllData()"
+              id="refreshBtn"
+              class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-300 hover:text-white transition"
+              title="Refresh Data"
+            >
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            </button>
+
+            <button
+              onclick="openSettingsModal()"
+              class="lg:hidden p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-300"
+              title="Logo & Settings"
+            >
+              <i data-lucide="settings" class="w-4 h-4"></i>
+            </button>
+
+            <button
+              onclick="logoutPortal()"
+              class="lg:hidden p-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300"
+              title="Sign Out"
+            >
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 space-y-6">
+
+        <!-- A. EXECUTIVE OVERVIEW (#tab-dashboard) -->
+        <section id="tab-dashboard" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="glass-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Weekly Inflow</span>
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                  <i data-lucide="trending-up" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <div id="kpiInflow" class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-white">₦0</div>
+              <p id="kpiInflowDelta" class="text-xs text-emerald-400 mt-1.5">0 jobs logged this week</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Weekly Outflow</span>
+                <div class="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400">
+                  <i data-lucide="trending-down" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <div id="kpiOutflow" class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-white">₦0</div>
+              <p id="kpiOutflowDelta" class="text-xs text-slate-400 mt-1.5">Top expense: <span class="text-rose-300 font-medium">N/A</span></p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Net Profit</span>
+                <div class="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                  <i data-lucide="wallet" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <div id="kpiProfit" class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-emerald-400">₦0</div>
+              <p class="text-xs text-slate-400 mt-1.5">Net Margin: <span id="kpiMargin" class="font-mono font-bold text-blue-300">0%</span></p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Unpaid Balances</span>
+                <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                  <i data-lucide="clock-alert" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <div id="kpiUnpaid" class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-amber-400">₦0</div>
+              <p class="text-xs text-slate-400 mt-1.5">Pending client receivables</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 lg:col-span-2 flex flex-col">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-sm font-bold text-white">Weekly Cashflow & Net Profit Trajectory</h3>
+                  <p class="text-xs text-slate-400">Inflow vs. Outflow across recent ISO weeks</p>
+                </div>
+                <span class="text-xs font-mono text-slate-400 bg-slate-800/80 px-2.5 py-1 rounded-lg">NGN (₦)</span>
+              </div>
+              <div class="relative flex-1 min-h-[250px] w-full">
+                <canvas id="weeklyCashflowChart"></canvas>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col">
+              <div class="mb-4">
+                <h3 class="text-sm font-bold text-white">Top Revenue Services</h3>
+                <p class="text-xs text-slate-400">Service distribution across logged jobs</p>
+              </div>
+              <div class="relative flex-1 min-h-[230px] flex items-center justify-center">
+                <canvas id="serviceCategoryChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- B. ADMIN WEEKLY REPORTS & BI DASHBOARD (#admin-weekly-reports-dashboard) -->
+        <section id="admin-weekly-reports-dashboard" data-admin-only="true" class="hidden space-y-6">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Admin Intelligence</span>
+              <h2 class="text-lg font-extrabold text-white">Weekly Reports & Business Intelligence</h2>
+              <p class="text-xs text-slate-400 mt-0.5">Week-over-week deltas, service performance bars, automated insights & saved archive.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="copyWeeklySummary()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition">
+                <i data-lucide="copy" class="w-4 h-4 text-blue-400"></i>
+                <span>Copy Summary</span>
+              </button>
+
+              <button onclick="printWeeklyReportView()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition">
+                <i data-lucide="printer" class="w-4 h-4 text-emerald-400"></i>
+                <span>Print View</span>
+              </button>
+
+              <button onclick="triggerWeeklyEmailReport()" id="triggerReportBtn" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-500 hover:to-emerald-500 text-white text-xs font-bold shadow-lg shadow-blue-600/25 inline-flex items-center gap-1.5 transition">
+                <i data-lucide="mail-check" class="w-4 h-4"></i>
+                <span>Generate & Email Report</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="wowDeltaCards" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="lightbulb" class="w-4 h-4 text-amber-400"></i>
+                <h3 class="text-sm font-bold text-white">Automated Improvement Insights</h3>
+              </div>
+              <div id="biInsightsList" class="space-y-2.5"></div>
+            </div>
+
+            <div class="lg:col-span-6 glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-white">Service Revenue Progress Bars</h3>
+                <span class="text-[11px] font-mono text-slate-400">Share of Revenue</span>
+              </div>
+              <div id="serviceProgressBars" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-3xl overflow-hidden">
+            <div class="p-5 border-b border-slate-800/80 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-white">Saved Weekly Reports Archive</h3>
+                <p class="text-xs text-slate-400">Historical snapshots logged in Weekly_Analytics</p>
+              </div>
+              <span id="weeklyArchiveCount" class="text-xs font-mono text-slate-400">0 reports</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-900/80 border-b border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    <th class="py-3 px-4">Week</th>
+                    <th class="py-3 px-4">Date</th>
+                    <th class="py-3 px-4 text-right text-emerald-400">Inflow</th>
+                    <th class="py-3 px-4 text-right text-rose-400">Outflow</th>
+                    <th class="py-3 px-4 text-right text-blue-300">Net Profit</th>
+                    <th class="py-3 px-4">Margin</th>
+                    <th class="py-3 px-4">Top Service</th>
+                    <th class="py-3 px-4">Insights</th>
+                  </tr>
+                </thead>
+                <tbody id="weeklyArchiveBody" class="divide-y divide-slate-800/60 text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- C. OFFLINE-CAPABLE 5-COLUMN CASHBOOK (#tab-cashbook) -->
+        <section id="tab-cashbook" class="hidden space-y-6">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+              <div>
+                <h2 class="text-base font-bold text-white flex items-center gap-2">
+                  <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-400"></i>
+                  <span>New 5-Column Cashbook Entry</span>
+                </h2>
+                <p class="text-xs text-slate-400">Queues automatically offline, tracks <span class="font-mono text-slate-300">Logged_By</span>, and prints Half-A5 centered receipts.</p>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-mono text-xs">
+                Running Balance: <strong id="cashbookRunningBal">₦0</strong>
+              </span>
+            </div>
+
+            <form id="cashbookForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">1. Date</label>
+                <input type="date" id="cbDate" required class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-mono text-white focus:outline-none focus:border-blue-500" />
+              </div>
+
+              <div class="lg:col-span-3">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">2. Particulars / Job</label>
+                <input type="text" id="cbParticulars" required placeholder="e.g., Exam Booklet Printing - GSTC" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+              </div>
+
+              <div class="lg:col-span-3">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">3. Service Category (16 Lines)</label>
+                <select id="cbCategory" class="cb-service-select w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-blue-500"></select>
+              </div>
+
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">4. Inflow (₦)</label>
+                <input type="number" id="cbInflow" min="0" step="any" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-xs font-mono text-emerald-300 focus:outline-none focus:border-emerald-400" />
+              </div>
+
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-rose-400 mb-1">5. Outflow (₦)</label>
+                <input type="number" id="cbOutflow" min="0" step="any" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-rose-500/30 text-xs font-mono text-rose-300 focus:outline-none focus:border-rose-400" />
+              </div>
+
+              <div class="lg:col-span-3">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Payment Method</label>
+                <select id="cbMethod" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-blue-500">
+                  <option value="Cash">Cash</option>
+                  <option value="Bank Transfer">Bank Transfer</option>
+                  <option value="POS">POS</option>
+                </select>
+              </div>
+
+              <div class="lg:col-span-3">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Status</label>
+                <select id="cbStatus" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-blue-500">
+                  <option value="Paid">Paid</option>
+                  <option value="Part-Paid">Part-Paid</option>
+                  <option value="Unpaid">Unpaid</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-2 lg:col-span-6 flex items-end">
+                <button type="submit" class="w-full py-2.5 px-5 rounded-xl bg-gradient-to-r from-emerald-600 to-blue-600 hover:from-emerald-500 hover:to-blue-500 text-white text-xs font-bold shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition">
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>Record Cashbook Transaction</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="glass-panel rounded-3xl overflow-hidden">
+            <div class="p-5 border-b border-slate-800/80 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-bold text-white">5-Column Cashbook Ledger</h3>
+                <p class="text-xs text-slate-400">Tracks staff logger, status updates & Half-A5 printable/WhatsApp receipts</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <div class="relative">
+                  <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5"></i>
+                  <input type="text" id="cbSearchInput" oninput="renderCashbookTable()" placeholder="Search particulars, ID, staff..." class="pl-8 pr-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+                </div>
+
+                <select id="cbFilterStatus" onchange="renderCashbookTable()" class="px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-slate-200 focus:outline-none focus:border-blue-500">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Paid">Paid</option>
+                  <option value="Part-Paid">Part-Paid</option>
+                  <option value="Unpaid">Unpaid</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-900/80 border-b border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    <th class="py-3.5 px-4">Date / ID</th>
+                    <th class="py-3.5 px-4">Particulars & Logged By</th>
+                    <th class="py-3.5 px-4">Service</th>
+                    <th class="py-3.5 px-4 text-right text-emerald-400">Inflow (₦)</th>
+                    <th class="py-3.5 px-4 text-right text-rose-400">Outflow (₦)</th>
+                    <th class="py-3.5 px-4 text-right">Balance (₦)</th>
+                    <th class="py-3.5 px-4">Status</th>
+                    <th class="py-3.5 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="cashbookTableBody" class="divide-y divide-slate-800/60 text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- D. EXECUTED JOBS SHOWCASE MANAGER (#tab-showcase) -->
+        <section id="tab-showcase" class="hidden space-y-6">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="mb-4">
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="award" class="w-4 h-4 text-emerald-400"></i>
+                <span>Publish Executed Job to Portfolio</span>
+              </h2>
+              <p class="text-xs text-slate-400">Add completed client works and toggle whether visitors see them on the public landing page.</p>
+            </div>
+
+            <form id="addExecutedJobForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Date</label>
+                <input type="date" id="ejDate" required class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-mono text-white" />
+              </div>
+
+              <div class="lg:col-span-3">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Job Title</label>
+                <input type="text" id="ejTitle" required placeholder="e.g., School Exam Booklet Typesetting" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white" />
+              </div>
+
+              <div class="lg:col-span-3">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Service Category</label>
+                <select id="ejCategory" class="cb-service-select w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white"></select>
+              </div>
+
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Client / Sector</label>
+                <input type="text" id="ejClient" placeholder="e.g., Local School" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white" />
+              </div>
+
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Show to Visitors</label>
+                <select id="ejVisible" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white">
+                  <option value="Yes">Yes (Public)</option>
+                  <option value="No">No (Hidden)</option>
+                </select>
+              </div>
+
+              <div class="lg:col-span-6">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Summary</label>
+                <input type="text" id="ejSummary" required placeholder="Brief description of deliverables & turnaround" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white" />
+              </div>
+
+              <div class="lg:col-span-3">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Proof Link (Optional)</label>
+                <input type="url" id="ejProofUrl" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white" />
+              </div>
+
+              <div class="lg:col-span-3 flex items-end">
+                <button type="submit" id="addExecutedJobBtn" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Publish Executed Job</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div id="showcaseManagerGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- E. WORKS, LINKS & DRIVE VAULT (#tab-vault) -->
+        <section id="tab-vault" class="hidden space-y-6">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="hard-drive-upload" class="w-4 h-4 text-blue-400"></i>
+                <span>Works, Resource Links & Google Drive Vault</span>
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">Upload files directly to Google Drive or save quick-access links across all 16 service lines.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="openModal('uploadFileModal')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-semibold shadow-lg shadow-blue-600/25 inline-flex items-center gap-2 transition">
+                <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                <span>Upload File to Drive</span>
+              </button>
+
+              <button onclick="openModal('addLinkModal')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-semibold inline-flex items-center gap-2 transition">
+                <i data-lucide="link-2" class="w-4 h-4 text-emerald-400"></i>
+                <span>Save Work Link</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <select id="vaultCategoryFilter" onchange="renderVaultGrid()" class="px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white">
+              <option value="ALL">All 16 Service Categories</option>
+            </select>
+
+            <div class="relative">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5"></i>
+              <input type="text" id="vaultSearchInput" oninput="renderVaultGrid()" placeholder="Filter works or client notes..." class="w-full sm:w-64 pl-8 pr-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+            </div>
+          </div>
+
+          <div id="vaultGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- F. AI PROMPT VAULT (#tab-prompts) -->
+        <section id="tab-prompts" class="hidden space-y-6">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+                <span>One-Click AI Prompt Vault</span>
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">Reusable prompts tagged to your 16 ICT services with <span class="prompt-var">[VARIABLES]</span> and quick Gemini launch.</p>
+            </div>
+
+            <button onclick="openModal('addPromptModal')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 text-xs font-bold shadow-lg shadow-amber-500/20 inline-flex items-center gap-2 transition">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add Prompt</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <select id="promptCategoryFilter" onchange="renderPromptsGrid()" class="px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white">
+              <option value="ALL">All 16 Service Categories</option>
+            </select>
+
+            <div class="relative">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5"></i>
+              <input type="text" id="promptSearchInput" oninput="renderPromptsGrid()" placeholder="Search prompts..." class="w-full sm:w-64 pl-8 pr-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+            </div>
+          </div>
+
+          <div id="promptsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- G. ADMIN STAFF ACCOUNTS & ACCESS CONTROL (#tab-staff) -->
+        <section id="tab-staff" data-admin-only="true" class="hidden space-y-6">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="mb-4">
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="user-plus" class="w-4 h-4 text-blue-400"></i>
+                <span>Create Staff or Co-Admin Account</span>
+              </h2>
+              <p class="text-xs text-slate-400">Provision desk credentials, suspend/activate accounts, or reset passwords in <span class="font-mono text-slate-300">Staff_Users</span>.</p>
+            </div>
+
+            <form id="createStaffForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
+              <div class="lg:col-span-3">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Full Name</label>
+                <input type="text" id="stFullName" required placeholder="e.g., Musa Ibrahim" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white" />
+              </div>
+
+              <div class="lg:col-span-3">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Email Address</label>
+                <input type="email" id="stEmail" required placeholder="musa@benzintegrateict.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white" />
+              </div>
+
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Password</label>
+                <input type="password" id="stPassword" required minlength="6" placeholder="Min 6 chars" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-mono text-white" />
+              </div>
+
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Role</label>
+                <select id="stRole" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white">
+                  <option value="Staff">Staff</option>
+                  <option value="Admin">Admin</option>
+                </select>
+              </div>
+
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Assigned Desk</label>
+                <input type="text" id="stDesk" value="Front Desk" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white" />
+              </div>
+
+              <div class="sm:col-span-2 lg:col-span-12 flex justify-end">
+                <button type="submit" id="createStaffBtn" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold inline-flex items-center gap-2 transition">
+                  <i data-lucide="user-check" class="w-4 h-4"></i>
+                  <span>Create Account</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="glass-panel rounded-3xl overflow-hidden">
+            <div class="p-5 border-b border-slate-800/80">
+              <h3 class="text-sm font-bold text-white">Staff & Admin Directory</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-900/80 border-b border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    <th class="py-3.5 px-4">ID / Name</th>
+                    <th class="py-3.5 px-4">Email</th>
+                    <th class="py-3.5 px-4">Role</th>
+                    <th class="py-3.5 px-4">Desk</th>
+                    <th class="py-3.5 px-4">Status</th>
+                    <th class="py-3.5 px-4 text-right">Access Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="staffTableBody" class="divide-y divide-slate-800/60 text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 glass-panel border-t border-slate-800/90 px-1.5 py-2 flex items-center justify-around no-print">
+      <button onclick="switchWorkspaceTab('dashboard')" data-ws-nav="dashboard" class="ws-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-bold text-blue-400">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        <span>Overview</span>
+      </button>
+      <button onclick="switchWorkspaceTab('reports')" data-ws-nav="reports" data-admin-only="true" class="ws-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-medium text-slate-400">
+        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+        <span>BI</span>
+      </button>
+      <button onclick="switchWorkspaceTab('cashbook')" data-ws-nav="cashbook" class="ws-nav-btn relative flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-medium text-slate-400">
+        <i data-lucide="book-open-check" class="w-4 h-4"></i>
+        <span>Cashbook</span>
+        <span id="mobileQueueDot" class="hidden absolute top-0.5 right-1.5 w-2 h-2 rounded-full bg-amber-400"></span>
+      </button>
+      <button onclick="switchWorkspaceTab('showcase')" data-ws-nav="showcase" class="ws-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-medium text-slate-400">
+        <i data-lucide="award" class="w-4 h-4"></i>
+        <span>Jobs</span>
+      </button>
+      <button onclick="switchWorkspaceTab('vault')" data-ws-nav="vault" class="ws-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-medium text-slate-400">
+        <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+        <span>Vault</span>
+      </button>
+      <button onclick="switchWorkspaceTab('prompts')" data-ws-nav="prompts" class="ws-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-medium text-slate-400">
+        <i data-lucide="terminal-square" class="w-4 h-4"></i>
+        <span>AI</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODALS                                                                  -->
+  <!-- ======================================================================= -->
+
+  <!-- Receipt Modal (Logo + Half-A5 Portrait Centered Print) -->
+  <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-panel rounded-3xl w-full max-w-md overflow-hidden border border-slate-700 my-auto">
+      <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 block">Official Client Receipt</span>
+          <span class="text-[10px] text-slate-400">Print scales to ½ A5 Portrait centered in middle</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-blue-300 inline-flex items-center gap-1 transition" title="Upload Shop Logo">
+            <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+            <span>Change Logo</span>
+            <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(this)" />
+          </label>
+          <button onclick="closeModal('receiptModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="receiptPrintWrapper" class="p-4 sm:p-5 flex items-center justify-center bg-slate-950/50">
+        <div id="receiptPrintArea" class="w-full p-5 bg-slate-900 text-slate-100 rounded-2xl border border-slate-700/80 space-y-2.5">
+          <div class="rec-divider flex items-center gap-2.5 border-b border-dashed border-slate-700 pb-2.5">
+            <img id="recLogoImg" alt="Benz Integrate ICT Logo" class="w-11 h-11 rounded-xl object-cover bg-white border border-slate-600 shrink-0" />
+            <div class="min-w-0 flex-1 text-left">
+              <h3 id="recBizName" class="text-sm font-extrabold tracking-tight text-white leading-tight">BENZ INTEGRATE ICT</h3>
+              <p id="recTagline" class="rec-muted text-[9px] text-emerald-400 font-medium leading-tight truncate">One PC Variety Solution • Tel: 07087079099</p>
+              <p id="recAddress" class="rec-muted text-[8.5px] text-slate-400 leading-tight line-clamp-2">Usuwe shops Local Government Secretariat street, Godon's house Gbajimba, Guma LGA, Benue State.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px]">
+            <span id="recJobId" class="rec-box px-2 py-0.5 rounded bg-slate-800 font-mono font-bold text-blue-300">JOB-0000</span>
+            <span id="recDate" class="rec-muted font-mono text-slate-300">2026-12-11</span>
+          </div>
+
+          <div class="rec-box bg-slate-800/60 p-2.5 rounded-xl space-y-1 text-xs">
+            <div class="flex justify-between gap-2 text-[11px]">
+              <span class="rec-muted text-slate-400">Service:</span>
+              <span id="recCategory" class="font-bold text-right"></span>
+            </div>
+            <p id="recParticulars" class="font-medium text-white text-xs pt-1 border-t border-slate-700/60"></p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">
+            <div class="flex justify-between"><span class="rec-muted text-slate-400">Method:</span><span id="recMethod" class="font-semibold"></span></div>
+            <div class="flex justify-between"><span class="rec-muted text-slate-400">Status:</span><span id="recStatus" class="font-bold text-emerald-400"></span></div>
+            <div class="col-span-2 flex justify-between"><span class="rec-muted text-slate-400">Issued By:</span><span id="recActor" class="font-mono text-[10px] text-slate-300 truncate max-w-[180px]"></span></div>
+          </div>
+
+          <div class="rec-divider pt-2 border-t border-dashed border-slate-700 flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase text-slate-400">Amount Paid</span>
+            <span id="recAmount" class="text-lg font-extrabold font-mono text-emerald-400">₦0</span>
+          </div>
+
+          <p class="rec-muted text-center text-[9px] text-slate-400 pt-0.5">Thank you for patronizing Benz Integrate ICT!</p>
+        </div>
+      </div>
+
+      <div class="p-4 bg-slate-950/60 border-t border-slate-800 grid grid-cols-2 gap-3">
+        <button onclick="printReceiptView()" class="py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>Print (½ A5 Portrait)</span>
+        </button>
+        <button onclick="shareReceiptWhatsApp()" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+          <i data-lucide="share-2" class="w-4 h-4"></i>
+          <span>WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload File Modal -->
+  <div id="uploadFileModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl w-full max-w-md p-6 border border-slate-700">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="upload-cloud" class="w-4 h-4 text-blue-400"></i>
+          <span>Upload File to Google Drive</span>
+        </h3>
+        <button onclick="closeModal('uploadFileModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="uploadFileForm" class="space-y-4">
+        <div onclick="document.getElementById('driveFileInput').click()" class="border-2 border-dashed border-slate-700 hover:border-blue-500 rounded-2xl p-6 text-center cursor-pointer bg-slate-900/60 transition">
+          <i data-lucide="file-up" class="w-8 h-8 text-blue-400 mx-auto mb-2"></i>
+          <p id="selectedFileName" class="text-xs font-semibold text-slate-200">Click to select a file to upload</p>
+          <p class="text-[11px] text-slate-500 mt-1">PDF, DOCX, Images, Archives</p>
+          <input type="file" id="driveFileInput" class="hidden" onchange="handleFileSelect(this)" required />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Client Name / Reference</label>
+          <input type="text" id="uploadClientName" placeholder="e.g., Gbajimba Client" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Service Category</label>
+          <select id="uploadCategory" class="cb-service-select w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white"></select>
+        </div>
+
+        <button type="submit" id="uploadSubmitBtn" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+          <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+          <span>Upload & Log Drive Link</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Link Modal -->
+  <div id="addLinkModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl w-full max-w-md p-6 border border-slate-700">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="link" class="w-4 h-4 text-emerald-400"></i>
+          <span>Save Work or Resource Link</span>
+        </h3>
+        <button onclick="closeModal('addLinkModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="addLinkForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Title</label>
+          <input type="text" id="linkTitle" required placeholder="e.g., JAMB CAPS / Client Folder" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">URL</label>
+          <input type="url" id="linkUrl" required placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Service Category</label>
+            <select id="linkCategory" class="cb-service-select w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Status</label>
+            <select id="linkStatus" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+              <option value="Active">Active</option>
+              <option value="Ready">Ready</option>
+              <option value="In Progress">In Progress</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Client / Notes</label>
+          <input type="text" id="linkNotes" placeholder="Optional reference note" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+          Save Link to Vault
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Prompt Modal -->
+  <div id="addPromptModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl w-full max-w-lg p-6 border border-slate-700">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+          <span>Add Engineered AI Prompt</span>
+        </h3>
+        <button onclick="closeModal('addPromptModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="addPromptForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Prompt Title</label>
+          <input type="text" id="promptTitle" required placeholder="e.g., Examination Question Typesetter" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Service Category</label>
+            <select id="promptCategory" class="cb-service-select w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Target AI</label>
+            <select id="promptTargetAi" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+              <option value="Gemini">Gemini</option>
+              <option value="ChatGPT">ChatGPT</option>
+              <option value="Claude">Claude</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Prompt Text <span class="text-slate-500 font-normal">(use [BRACKETS] for variables)</span></label>
+          <textarea id="promptText" rows="5" required placeholder="Format [PASTE TEXT] cleanly for [CLASS/SUBJECT]..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-slate-100"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Notes</label>
+          <input type="text" id="promptNotes" placeholder="Usage tip" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">
+          Save Prompt
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Logo & Connection Settings Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl w-full max-w-md p-6 border border-slate-700">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="settings" class="w-4 h-4 text-blue-400"></i>
+          <span>Logo & Connection Settings</span>
+        </h3>
+        <button onclick="closeModal('settingsModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-200">Business & Receipt Logo</span>
+            <button type="button" onclick="resetDefaultLogo()" class="text-[11px] text-rose-400 hover:underline">Reset Default</button>
+          </div>
+          <div class="flex items-center gap-3">
+            <img id="settingsLogoPreview" alt="Logo Preview" class="w-12 h-12 rounded-xl object-cover bg-white border border-slate-700 shrink-0" />
+            <label class="flex-1 cursor-pointer py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-center font-semibold text-blue-300 transition">
+              Upload Logo Image (PNG/JPG)
+              <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(this)" />
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-300 mb-1">Google Apps Script Web App URL</label>
+          <input type="url" id="settingsApiUrl" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+        </div>
+
+        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800">
+          <span class="font-semibold text-slate-200">Sandbox Mode</span>
+          <input type="checkbox" id="settingsSandbox" class="w-4 h-4 accent-amber-500" />
+        </div>
+
+        <div class="flex gap-2.5 pt-2">
+          <button onclick="saveSettings()" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold transition">
+            Save & Reload
+          </button>
+          <button onclick="logoutPortal()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-semibold transition">
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Password Modal -->
+  <div id="resetPassModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl w-full max-w-sm p-6 border border-slate-700">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-sm font-bold text-white">Reset Staff Password</h3>
+        <button onclick="closeModal('resetPassModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="resetPassForm" class="space-y-3.5">
+        <input type="hidden" id="resetStaffId" />
+        <p id="resetStaffLabel" class="text-xs text-slate-400"></p>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">New Password (min 6 chars)</label>
+          <input type="password" id="resetNewPassword" required minlength="6" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-white" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">
+          Update Password
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_LOGO_DATA_URI = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='200' height='200' rx='40' fill='url(%23bg)'/%3E%3Ccircle cx='100' cy='100' r='74' fill='none' stroke='%23ffffff' stroke-opacity='0.28' stroke-width='4'/%3E%3Ctext x='100' y='108' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='900' font-size='64'%3EBI%3C/text%3E%3Ctext x='100' y='142' text-anchor='middle' fill='%23d1fae5' font-family='Arial,sans-serif' font-weight='700' font-size='18' letter-spacing='3'%3EICT HUB%3C/text%3E%3C/svg%3E";
+
+    const DEFAULT_16_SERVICES = [
+      "Typing / Printing",
+      "Laminating",
+      "Scanning & Uploading",
+      "Photocopy / Writing",
+      "Checking of Results",
+      "Scratch Cards Purchase",
+      "JAMB Services",
+      "Post UTME Registration",
+      "Project Research Typing / Writing",
+      "Data Entry & Analysis",
+      "Internet Services & Online Applications",
+      "Website Design & Development",
+      "Graphics Design",
+      "Software Installation",
+      "Computer Maintenance",
+      "Autonomous Agentic AI Development"
+    ];
+
+    const SERVICE_EDITORIAL_META = {
+      "Typing / Printing": {
+        track: "Print, Copy & Document Hub",
+        badge: "bg-blue-500/15 text-blue-300 border-blue-500/30",
+        scope: "Clean document composition, exam papers, letters & crisp printouts"
+      },
+      "Laminating": {
+        track: "Print, Copy & Document Hub",
+        badge: "bg-blue-500/15 text-blue-300 border-blue-500/30",
+        scope: "Protective pouch sealing for IDs, certificates & cards"
+      },
+      "Scanning & Uploading": {
+        track: "Print, Copy & Document Hub",
+        badge: "bg-blue-500/15 text-blue-300 border-blue-500/30",
+        scope: "High-clarity document scanning, resizing & portal uploads"
+      },
+      "Photocopy / Writing": {
+        track: "Print, Copy & Document Hub",
+        badge: "bg-blue-500/15 text-blue-300 border-blue-500/30",
+        scope: "Fast bulk duplication & neat handwritten copying/fill-ins"
+      },
+      "Checking of Results": {
+        track: "Admissions, Exams & Portals",
+        badge: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+        scope: "Timely result verification & printable slip generation"
+      },
+      "Scratch Cards Purchase": {
+        track: "Admissions, Exams & Portals",
+        badge: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+        scope: "Genuine exam & verification PINs for quick access"
+      },
+      "JAMB Services": {
+        track: "Admissions, Exams & Portals",
+        badge: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+        scope: "Registration guidance, profile/CAPS support & slip printing"
+      },
+      "Post UTME Registration": {
+        track: "Admissions, Exams & Portals",
+        badge: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+        scope: "Institution screening applications & document submissions"
+      },
+      "Project Research Typing / Writing": {
+        track: "Research, Data & Web Apps",
+        badge: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
+        scope: "Structured academic formatting, editing & clean layout"
+      },
+      "Data Entry & Analysis": {
+        track: "Research, Data & Web Apps",
+        badge: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
+        scope: "Organized spreadsheets, records compilation & summary tables"
+      },
+      "Internet Services & Online Applications": {
+        track: "Research, Data & Web Apps",
+        badge: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
+        scope: "Forms, registrations, bookings & online submissions"
+      },
+      "Website Design & Development": {
+        track: "Research, Data & Web Apps",
+        badge: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
+        scope: "Responsive, modern web pages & portals tailored to your need"
+      },
+      "Graphics Design": {
+        track: "Brand, Systems & AI Solutions",
+        badge: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+        scope: "Posters, flyers, banners, logos & print-ready visual assets"
+      },
+      "Software Installation": {
+        track: "Brand, Systems & AI Solutions",
+        badge: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+        scope: "Operating systems, productivity suites & essential utilities setup"
+      },
+      "Computer Maintenance": {
+        track: "Brand, Systems & AI Solutions",
+        badge: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+        scope: "Diagnostics, tune-ups, cleanup & reliable system care"
+      },
+      "Autonomous Agentic AI Development": {
+        track: "Brand, Systems & AI Solutions",
+        badge: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+        scope: "Custom AI workflows, smart assistants & task automation"
+      }
+    };
+
+    const STORAGE_KEYS = {
+      API_URL: 'benz_ict_api_url_v3',
+      SANDBOX: 'benz_ict_sandbox_v3',
+      OFFLINE_QUEUE: 'benz_ict_offline_queue_v3',
+      CACHE_DATA: 'benz_ict_cache_v3',
+      CUSTOM_LOGO: 'benz_ict_custom_logo_v1',
+      SESSION: 'benz_ict_session_v1'
+    };
+
+    const STATE = {
+      apiUrl: localStorage.getItem(STORAGE_KEYS.API_URL) || '',
+      sandbox: localStorage.getItem(STORAGE_KEYS.SANDBOX) === 'true',
+      logoDataUrl: localStorage.getItem(STORAGE_KEYS.CUSTOM_LOGO) || DEFAULT_LOGO_DATA_URI,
+      auth: { email: '', password: '' },
+      user: null,
+      businessInfo: {
+        businessName: 'Benz Integrate ICT',
+        tagline: '(One PC variety solution) — Your Technology Partner... Always!',
+        phone: '07087079099',
+        address: "Usuwe shops Local Government Secretariat street, Godon's house Gbajimba, Guma LGA, Benue State.",
+        currency: '₦'
+      },
+      services: [...DEFAULT_16_SERVICES],
+      publicJobs: [],
+      cashbook: [],
+      links: [],
+      prompts: [],
+      portfolio: [],
+      staff: [],
+      weeklyHistory: [],
+      analytics: null,
+      offlineQueue: JSON.parse(localStorage.getItem(STORAGE_KEYS.OFFLINE_QUEUE) || '[]'),
+      activeTab: 'dashboard',
+      activeReceipt: null,
+      deferredInstallPrompt: null,
+      charts: { cashflow: null, category: null }
+    };
+
+    /* ======================================================================= */
+    /* PWA SERVICE WORKER REGISTRATION & INSTALL PROMPT                        */
+    /* ======================================================================= */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      STATE.deferredInstallPrompt = e;
+      const btn = document.getElementById('pwaInstallBtn');
+      if (btn) btn.classList.remove('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      STATE.deferredInstallPrompt = null;
+      const btn = document.getElementById('pwaInstallBtn');
+      if (btn) btn.classList.add('hidden');
+      showToast('Benz Integrate ICT App installed!', 'success');
+    });
+
+    async function promptPwaInstall() {
+      if (!STATE.deferredInstallPrompt) {
+        showToast('Open browser menu (⋮) and tap "Install app" or "Add to Home screen".', 'info');
+        return;
+      }
+      STATE.deferredInstallPrompt.prompt();
+      const choice = await STATE.deferredInstallPrompt.userChoice;
+      if (choice.outcome === 'accepted') {
+        STATE.deferredInstallPrompt = null;
+        document.getElementById('pwaInstallBtn').classList.add('hidden');
+      }
+    }
+
+    /* ======================================================================= */
+    /* BRAND LOGO SYNC ACROSS PORTAL & RECEIPT                                 */
+    /* ======================================================================= */
+    function applyBrandLogos() {
+      const src = STATE.logoDataUrl || DEFAULT_LOGO_DATA_URI;
+      ['pubBrandLogo', 'loginBrandLogo', 'sidebarBrandLogo', 'mobileHeaderLogo', 'recLogoImg', 'settingsLogoPreview']
+        .forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.src = src;
+        });
+    }
+
+    function handleLogoUpload(input) {
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = 320;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/png');
+          STATE.logoDataUrl = dataUrl;
+          localStorage.setItem(STORAGE_KEYS.CUSTOM_LOGO, dataUrl);
+          applyBrandLogos();
+          showToast('Logo updated on portal & receipts!', 'success');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetDefaultLogo() {
+      localStorage.removeItem(STORAGE_KEYS.CUSTOM_LOGO);
+      STATE.logoDataUrl = DEFAULT_LOGO_DATA_URI;
+      applyBrandLogos();
+      showToast('Restored default Benz ICT emblem.', 'info');
+    }
+
+    /* ======================================================================= */
+    /* PERSISTENT SESSION HELPERS (STAYS LOGGED IN UNTIL EXPLICIT SIGN OUT)   */
+    /* ======================================================================= */
+    function saveSession(user, auth, sandbox = false) {
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({
+        user,
+        auth,
+        sandbox,
+        savedAt: Date.now()
+      }));
+    }
+
+    function clearSavedSession() {
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+    }
+
+    function applyCachedWorkspaceData() {
+      const cached = localStorage.getItem(STORAGE_KEYS.CACHE_DATA);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        STATE.cashbook = parsed.cashbook || STATE.cashbook;
+        STATE.links = parsed.links || STATE.links;
+        STATE.prompts = parsed.prompts || STATE.prompts;
+        STATE.portfolio = parsed.portfolio || STATE.portfolio;
+        STATE.staff = parsed.staff || STATE.staff;
+        STATE.analytics = parsed.analytics || STATE.analytics;
+        STATE.weeklyHistory = parsed.weeklyHistory || STATE.weeklyHistory;
+      } else if (STATE.sandbox) {
+        loadSandboxWorkspaceData();
+      }
+    }
+
+    async function restoreSavedSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.SESSION);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (!saved || !saved.user || !saved.user.email) return;
+
+        STATE.user = saved.user;
+        STATE.auth = saved.auth || { email: saved.user.email, password: '' };
+        STATE.sandbox = Boolean(saved.sandbox);
+        document.getElementById('loginSandbox').checked = STATE.sandbox;
+
+        applyCachedWorkspaceData();
+        recomputeLocalAnalytics();
+        enterWorkspace();
+
+        if (navigator.onLine && !STATE.sandbox && STATE.apiUrl) {
+          await refreshAllData();
+          if (STATE.offlineQueue.length > 0) {
+            await syncOfflineQueue();
+          }
+        } else {
+          renderAllWorkspaceViews();
+          showToast('Offline session active — cashbook queues locally until online.', 'warning');
+        }
+      } catch (_) {}
+    }
+
+    /* ======================================================================= */
+    /* INITIALIZATION                                                          */
+    /* ======================================================================= */
+    document.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
+      applyBrandLogos();
+
+      if (!STATE.apiUrl) {
+        try {
+          const cfgResp = await fetch('./config.json', { cache: 'no-store' });
+          if (cfgResp.ok) {
+            const cfg = await cfgResp.json();
+            if (cfg && cfg.apiUrl) {
+              STATE.apiUrl = String(cfg.apiUrl).trim();
+              localStorage.setItem(STORAGE_KEYS.API_URL, STATE.apiUrl);
+            }
+          }
+        } catch (_) {}
+      }
+
+      document.getElementById('loginApiUrl').value = STATE.apiUrl;
+      document.getElementById('loginSandbox').checked = STATE.sandbox;
+      const todayStr = new Date().toISOString().split('T')[0];
+      document.getElementById('cbDate').value = todayStr;
+      document.getElementById('ejDate').value = todayStr;
+      document.getElementById('isoWeekBadge').querySelector('span').textContent = getISOWeekString(new Date());
+
+      populateServiceSelectors();
+      applyBusinessBranding();
+      updateNetworkBadge();
+      updateQueueBadges();
+
+      window.addEventListener('online', async () => {
+        updateNetworkBadge();
+        showToast('Back online.', 'success');
+        if (STATE.user && !STATE.sandbox && STATE.apiUrl) {
+          if (STATE.offlineQueue.length > 0) {
+            await syncOfflineQueue();
+          } else {
+            await refreshAllData();
+          }
+        }
+      });
+
+      window.addEventListener('offline', () => {
+        updateNetworkBadge();
+        showToast('Offline mode: cashbook entries will queue locally.', 'warning');
+      });
+
+      await loadPublicShowcase();
+      await restoreSavedSession();
+    });
+
+    function populateServiceSelectors() {
+      const optionsHtml = STATE.services.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      document.querySelectorAll('.cb-service-select').forEach(sel => {
+        const prev = sel.value;
+        sel.innerHTML = optionsHtml;
+        if (prev && STATE.services.includes(prev)) sel.value = prev;
+      });
+
+      const pubCat = document.getElementById('publicJobCategory');
+      const curPub = pubCat.value || 'ALL';
+      pubCat.innerHTML = `<option value="ALL">All 16 Services</option>` + optionsHtml;
+      pubCat.value = curPub;
+
+      const vaultCat = document.getElementById('vaultCategoryFilter');
+      const curVault = vaultCat.value || 'ALL';
+      vaultCat.innerHTML = `<option value="ALL">All 16 Service Categories</option>` + optionsHtml;
+      vaultCat.value = curVault;
+
+      const promptCat = document.getElementById('promptCategoryFilter');
+      const curPrompt = promptCat.value || 'ALL';
+      promptCat.innerHTML = `<option value="ALL">All 16 Service Categories</option>` + optionsHtml;
+      promptCat.value = curPrompt;
+    }
+
+    function applyBusinessBranding() {
+      const b = STATE.businessInfo;
+      const cleanPhone = String(b.phone || '07087079099').replace(/[^0-9]/g, '');
+      const waPhone = cleanPhone.startsWith('0') ? '234' + cleanPhone.slice(1) : cleanPhone;
+
+      document.getElementById('pubBizName').textContent = b.businessName;
+      document.getElementById('pubTagline').textContent = b.tagline;
+      document.getElementById('pubAddress').textContent = b.address;
+      document.getElementById('pubPhoneText').textContent = b.phone;
+      document.getElementById('pubPhoneCard').textContent = b.phone;
+      document.getElementById('pubFooterBrand').textContent = `© ${b.businessName} • ${b.address}`;
+      document.getElementById('pubQuickCall').href = `tel:${cleanPhone}`;
+      document.getElementById('heroCallBtn').href = `tel:${cleanPhone}`;
+      document.getElementById('heroWhatsAppBtn').href = `https://wa.me/${waPhone}?text=${encodeURIComponent(`Hello ${b.businessName}, I would like to enquire about an ICT service.`)}`;
+      document.getElementById('sidebarBizName').textContent = b.businessName;
+      document.getElementById('recBizName').textContent = String(b.businessName).toUpperCase();
+      document.getElementById('recTagline').textContent = `One PC Variety Solution • Tel: ${b.phone}`;
+      document.getElementById('recAddress').textContent = b.address;
+    }
+
+    /* ======================================================================= */
+    /* PUBLIC SHOWCASE (#visitorView)                                          */
+    /* ======================================================================= */
+    async function loadPublicShowcase() {
+      if (STATE.apiUrl && navigator.onLine) {
+        try {
+          const url = new URL(STATE.apiUrl);
+          url.searchParams.set('action', 'getPublicShowcase');
+          const res = await fetch(url.toString(), { method: 'GET', redirect: 'follow' });
+          const data = await res.json();
+          if (data.status === 'success') {
+            if (data.businessInfo) STATE.businessInfo = { ...STATE.businessInfo, ...data.businessInfo };
+            if (Array.isArray(data.services) && data.services.length) STATE.services = data.services;
+            STATE.publicJobs = Array.isArray(data.executedJobs) ? data.executedJobs : [];
+            populateServiceSelectors();
+            applyBusinessBranding();
+            renderVisitorServices();
+            renderPublicShowcase();
+            return;
+          }
+        } catch (_) {}
+      }
+
+      STATE.publicJobs = [
+        {
+          Job_Item_ID: 'EXP-1001',
+          Date: new Date().toISOString().split('T')[0],
+          Job_Title: "JAMB & O'Level Portal Processing",
+          Category: 'JAMB Services',
+          Client_Or_Sector: 'Candidates & Students',
+          Summary: "Fast, accurate registration, O'level uploading, and result printing at Gbajimba.",
+          Proof_URL: '',
+          Show_To_Visitors: 'Yes'
+        },
+        {
+          Job_Item_ID: 'EXP-1002',
+          Date: new Date().toISOString().split('T')[0],
+          Job_Title: 'Term Examination Booklet Typesetting & Print',
+          Category: 'Typing / Printing',
+          Client_Or_Sector: 'Schools in Guma LGA',
+          Summary: 'Clean continuous exam question layouts, proofing, and crisp bulk printing.',
+          Proof_URL: '',
+          Show_To_Visitors: 'Yes'
+        },
+        {
+          Job_Item_ID: 'EXP-1003',
+          Date: new Date().toISOString().split('T')[0],
+          Job_Title: 'Event Posters, Flyers & Brand Identity',
+          Category: 'Graphics Design',
+          Client_Or_Sector: 'Businesses & Ministries',
+          Summary: 'Print-ready flyers, posters, and digital graphics tailored for local impact.',
+          Proof_URL: '',
+          Show_To_Visitors: 'Yes'
+        }
+      ];
+
+      renderVisitorServices();
+      renderPublicShowcase();
+    }
+
+    function renderVisitorServices() {
+      const tbody = document.getElementById('visitorServicesTableBody');
+      if (!tbody) return;
+      const waPhone = getWhatsAppNumber();
+
+      tbody.innerHTML = STATE.services.map((srv, idx) => {
+        const meta = SERVICE_EDITORIAL_META[srv] || {
+          track: "ICT Solutions",
+          badge: "bg-slate-800 text-slate-300 border-slate-700",
+          scope: "Professional ICT hub delivery"
+        };
+        const msg = encodeURIComponent(`Hello ${STATE.businessInfo.businessName}, I need help with: ${srv}`);
+
+        return `
+          <tr class="hover:bg-slate-800/45 transition-colors">
+            <td class="py-3.5 px-4 font-mono font-bold text-slate-400">${String(idx + 1).padStart(2, '0')}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <span class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold ${meta.badge}">${escapeHtml(meta.track)}</span>
+            </td>
+            <td class="py-3.5 px-4 font-bold text-white whitespace-nowrap">${escapeHtml(srv)}</td>
+            <td class="py-3.5 px-4 text-slate-300">${escapeHtml(meta.scope)}</td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-3">
+                <button onclick="filterShowcaseByService('${escapeJs(srv)}')" class="text-blue-300 hover:text-blue-200 font-semibold">
+                  Jobs
+                </button>
+                <a href="https://wa.me/${waPhone}?text=${msg}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-semibold transition">
+                  Enquire
+                </a>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterShowcaseByService(serviceName) {
+      document.getElementById('publicJobCategory').value = serviceName;
+      renderPublicShowcase();
+      document.getElementById('showcaseSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderPublicShowcase() {
+      const grid = document.getElementById('publicJobsGrid');
+      const q = (document.getElementById('publicJobSearch').value || '').toLowerCase();
+      const cat = document.getElementById('publicJobCategory').value;
+
+      const list = STATE.publicJobs.filter(j => {
+        const matchCat = cat === 'ALL' || j.Category === cat;
+        const matchQ =
+          String(j.Job_Title || '').toLowerCase().includes(q) ||
+          String(j.Summary || '').toLowerCase().includes(q) ||
+          String(j.Client_Or_Sector || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-xs text-slate-400">No executed jobs match your filter yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(j => `
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-blue-500/15 border border-blue-500/30 text-[11px] font-semibold text-blue-300">${escapeHtml(j.Category || 'ICT Service')}</span>
+              <span class="text-[11px] font-mono text-slate-500">${String(j.Date || '').slice(0, 10)}</span>
+            </div>
+            <h4 class="text-sm font-bold text-white">${escapeHtml(j.Job_Title)}</h4>
+            <p class="text-[11px] text-emerald-300 font-medium">${escapeHtml(j.Client_Or_Sector || 'Client Work')}</p>
+            <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(j.Summary || '')}</p>
+          </div>
+          ${j.Proof_URL ? `
+            <div class="pt-3 border-t border-slate-800/80 flex justify-end">
+              <a href="${escapeHtml(j.Proof_URL)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-blue-300 hover:text-blue-200 inline-flex items-center gap-1">
+                <span>View Sample</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    /* ======================================================================= */
+    /* LOGIN MODAL & ROLE ROUTING                                              */
+    /* ======================================================================= */
+    function openLoginModal() {
+      document.getElementById('loginApiUrl').value = STATE.apiUrl;
+      document.getElementById('loginSandbox').checked = STATE.sandbox;
+      document.getElementById('loginModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').classList.add('hidden');
+    }
+
+    function returnToVisitorView() {
+      closeLoginModal();
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('visitorView').classList.remove('hidden');
+      loadPublicShowcase();
+    }
+
+    function setLoginRoleHint(role) {
+      const admBtn = document.getElementById('roleTabAdmin');
+      const stfBtn = document.getElementById('roleTabStaff');
+      const helper = document.getElementById('loginRoleHelper');
+
+      if (role === 'Admin') {
+        admBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold bg-blue-600 text-white transition flex items-center justify-center gap-1.5';
+        stfBtn.className = 'py-2 px-3 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5';
+        helper.innerHTML = 'Sign in with an <strong class="text-slate-200">Admin</strong> account. Your login stays saved across app restarts & offline mode until you click <strong class="text-slate-200">Sign Out</strong>.';
+      } else {
+        stfBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold bg-emerald-600 text-white transition flex items-center justify-center gap-1.5';
+        admBtn.className = 'py-2 px-3 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition flex items-center justify-center gap-1.5';
+        helper.innerHTML = 'Sign in with a <strong class="text-slate-200">Staff</strong> account. Your login stays saved across app restarts & offline mode until you click <strong class="text-slate-200">Sign Out</strong>.';
+      }
+      lucide.createIcons();
+    }
+
+    document.getElementById('authLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const apiUrl = document.getElementById('loginApiUrl').value.trim();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      const sandbox = document.getElementById('loginSandbox').checked;
+      const btn = document.getElementById('loginSubmitBtn');
+
+      if (!sandbox && !apiUrl) {
+        showToast('Enter your Apps Script Web App URL or enable Sandbox Mode.', 'warning');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Signing in...</span>`;
+      lucide.createIcons();
+
+      try {
+        if (!sandbox && !navigator.onLine) {
+          const raw = localStorage.getItem(STORAGE_KEYS.SESSION);
+          const saved = raw ? JSON.parse(raw) : null;
+          if (saved && saved.user && saved.user.email === email && (!saved.auth?.password || saved.auth.password === password)) {
+            STATE.apiUrl = apiUrl || STATE.apiUrl;
+            STATE.sandbox = false;
+            STATE.user = saved.user;
+            STATE.auth = { email, password };
+            applyCachedWorkspaceData();
+            recomputeLocalAnalytics();
+            enterWorkspace();
+            showToast('No network: opened saved session in offline mode.', 'warning');
+            return;
+          }
+        }
+
+        STATE.apiUrl = apiUrl;
+        STATE.sandbox = sandbox;
+        STATE.auth = { email, password };
+        localStorage.setItem(STORAGE_KEYS.API_URL, apiUrl);
+        localStorage.setItem(STORAGE_KEYS.SANDBOX, String(sandbox));
+
+        if (sandbox) {
+          const isStaffDemo = email.includes('staff');
+          STATE.user = {
+            staffId: isStaffDemo ? 'USR-STF-DEMO' : 'USR-ADM-DEMO',
+            fullName: isStaffDemo ? 'Demo Staff Desk' : 'Benz Admin',
+            email,
+            role: isStaffDemo ? 'Staff' : 'Admin',
+            assignedDesk: isStaffDemo ? 'Front Desk' : 'Main ICT Hub'
+          };
+          loadSandboxWorkspaceData();
+          saveSession(STATE.user, STATE.auth, true);
+          enterWorkspace();
+          showToast(`Signed in to Sandbox as ${STATE.user.role}`, 'success');
+        } else {
+          const res = await apiGet('login', { email, password });
+          if (res.status === 'success' && res.user) {
+            STATE.user = res.user;
+            if (res.businessInfo) STATE.businessInfo = { ...STATE.businessInfo, ...res.businessInfo };
+            if (Array.isArray(res.services) && res.services.length) STATE.services = res.services;
+            populateServiceSelectors();
+            applyBusinessBranding();
+            saveSession(STATE.user, STATE.auth, false);
+            enterWorkspace();
+            await refreshAllData();
+            showToast(`Welcome back, ${STATE.user.fullName}! Session saved.`, 'success');
+          } else {
+            throw new Error(res.message || 'Invalid email or password');
+          }
+        }
+      } catch (err) {
+        showToast(err.message || 'Sign-in failed.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="log-in" class="w-4 h-4"></i><span>Sign In to Workspace</span>`;
+        lucide.createIcons();
+      }
+    });
+
+    function enterWorkspace() {
+      closeLoginModal();
+      document.getElementById('visitorView').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+
+      const isAdmin = STATE.user && STATE.user.role === 'Admin';
+      document.querySelectorAll('[data-admin-only="true"]').forEach(el => {
+        el.classList.toggle('hidden', !isAdmin);
+      });
+
+      document.getElementById('sidebarUserBadge').textContent = `${STATE.user.role} • ${STATE.user.assignedDesk || 'ICT Hub'}`;
+      document.getElementById('wsUserSubtitle').textContent = `${STATE.user.fullName} (${STATE.user.email}) — ${STATE.user.role}${STATE.sandbox ? ' • Sandbox' : ''}`;
+
+      switchWorkspaceTab('dashboard');
+      renderAllWorkspaceViews();
+    }
+
+    function logoutPortal() {
+      closeModal('settingsModal');
+      clearSavedSession();
+      STATE.user = null;
+      STATE.auth = { email: '', password: '' };
+      returnToVisitorView();
+      showToast('Signed out. Session cleared.', 'info');
+    }
+
+    /* ======================================================================= */
+    /* API CLIENT                                                              */
+    /* ======================================================================= */
+    async function apiGet(action, extra = {}) {
+      const url = new URL(STATE.apiUrl);
+      url.searchParams.set('action', action);
+      url.searchParams.set('email', extra.email ?? STATE.auth.email);
+      url.searchParams.set('password', extra.password ?? STATE.auth.password);
+      Object.entries(extra).forEach(([k, v]) => {
+        if (k !== 'email' && k !== 'password') url.searchParams.set(k, v);
+      });
+      const resp = await fetch(url.toString(), { method: 'GET', redirect: 'follow' });
+      return await resp.json();
+    }
+
+    async function apiPost(action, payload = {}) {
+      const resp = await fetch(STATE.apiUrl, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action,
+          email: STATE.auth.email,
+          password: STATE.auth.password,
+          payload
+        })
+      });
+      return await resp.json();
+    }
+
+    async function refreshAllData() {
+      if (STATE.sandbox) {
+        recomputeLocalAnalytics();
+        renderAllWorkspaceViews();
+        return;
+      }
+
+      const icon = document.querySelector('#refreshBtn i');
+      if (icon) icon.classList.add('animate-spin');
+
+      try {
+        const res = await apiGet('getAll');
+        if (res.status === 'success' && res.data) {
+          if (res.businessInfo) STATE.businessInfo = { ...STATE.businessInfo, ...res.businessInfo };
+          if (Array.isArray(res.services) && res.services.length) STATE.services = res.services;
+          STATE.cashbook = res.data.cashbook || [];
+          STATE.links = res.data.links || [];
+          STATE.prompts = res.data.prompts || [];
+          STATE.portfolio = res.data.portfolio || [];
+          STATE.staff = res.data.staff || [];
+          STATE.analytics = res.data.analytics || null;
+          STATE.weeklyHistory = res.data.weeklyHistory || [];
+
+          populateServiceSelectors();
+          applyBusinessBranding();
+          localStorage.setItem(STORAGE_KEYS.CACHE_DATA, JSON.stringify(res.data));
+          renderAllWorkspaceViews();
+        } else {
+          throw new Error(res.message || 'Failed to load workspace data');
+        }
+      } catch (err) {
+        applyCachedWorkspaceData();
+        recomputeLocalAnalytics();
+        renderAllWorkspaceViews();
+        showToast('Using cached offline data.', 'warning');
+      } finally {
+        if (icon) icon.classList.remove('animate-spin');
+      }
+    }
+
+    function renderAllWorkspaceViews() {
+      renderOverviewDashboard();
+      if (STATE.user && STATE.user.role === 'Admin') {
+        renderAdminWeeklyBI();
+        renderStaffTable();
+      }
+      renderCashbookTable();
+      renderShowcaseManager();
+      renderVaultGrid();
+      renderPromptsGrid();
+      lucide.createIcons();
+    }
+
+    /* ======================================================================= */
+    /* WORKSPACE TAB SWITCHING                                                 */
+    /* ======================================================================= */
+    function switchWorkspaceTab(tabName) {
+      const isAdmin = STATE.user && STATE.user.role === 'Admin';
+      if ((tabName === 'reports' || tabName === 'staff') && !isAdmin) {
+        tabName = 'dashboard';
+        showToast('Admin permission required for that section.', 'warning');
+      }
+
+      STATE.activeTab = tabName;
+
+      const sectionMap = {
+        dashboard: 'tab-dashboard',
+        reports: 'admin-weekly-reports-dashboard',
+        cashbook: 'tab-cashbook',
+        showcase: 'tab-showcase',
+        vault: 'tab-vault',
+        prompts: 'tab-prompts',
+        staff: 'tab-staff'
+      };
+
+      const titleMap = {
+        dashboard: 'Executive Overview',
+        reports: 'Weekly Reports & BI Dashboard',
+        cashbook: '5-Column Cashbook & Receipts',
+        showcase: 'Executed Jobs Showcase Manager',
+        vault: 'Works, Resource Links & Drive Vault',
+        prompts: 'One-Click AI Prompt Vault',
+        staff: 'Staff Accounts & Access Control'
+      };
+
+      Object.entries(sectionMap).forEach(([key, secId]) => {
+        const sec = document.getElementById(secId);
+        if (sec) sec.classList.toggle('hidden', key !== tabName);
+      });
+
+      document.getElementById('wsPageTitle').textContent = titleMap[tabName] || 'Workspace';
+
+      document.querySelectorAll('.ws-nav-btn').forEach(btn => {
+        const match = btn.getAttribute('data-ws-nav') === tabName;
+        if (btn.closest('aside')) {
+          btn.className = match
+            ? 'ws-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition text-left bg-blue-600/20 text-blue-300 border border-blue-500/30'
+            : 'ws-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/60 transition text-left';
+        } else {
+          btn.classList.toggle('text-blue-400', match);
+          btn.classList.toggle('font-bold', match);
+          btn.classList.toggle('text-slate-400', !match);
+        }
+      });
+
+      if (tabName === 'dashboard') renderCharts();
+      if (tabName === 'reports') renderAdminWeeklyBI();
+    }
+
+    /* ======================================================================= */
+    /* OVERVIEW DASHBOARD & CHARTS                                             */
+    /* ======================================================================= */
+    function renderOverviewDashboard() {
+      if (!STATE.analytics) recomputeLocalAnalytics();
+      const a = STATE.analytics;
+      const w = a.thisWeek;
+
+      document.getElementById('isoWeekBadge').querySelector('span').textContent = a.currentWeek;
+      document.getElementById('kpiInflow').textContent = formatMoney(w.inflow);
+      document.getElementById('kpiInflowDelta').textContent = `${w.jobCount} revenue job${w.jobCount === 1 ? '' : 's'} this week`;
+
+      document.getElementById('kpiOutflow').textContent = formatMoney(w.outflow);
+      document.getElementById('kpiOutflowDelta').innerHTML = `Top expense: <span class="text-rose-300 font-medium">${escapeHtml(w.topExpense)}</span>`;
+
+      const profitEl = document.getElementById('kpiProfit');
+      profitEl.textContent = formatMoney(w.netProfit);
+      profitEl.className = `text-2xl sm:text-3xl font-extrabold font-mono tabular-nums ${w.netProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+      document.getElementById('kpiMargin').textContent = `${w.margin}%`;
+      document.getElementById('kpiUnpaid').textContent = formatMoney(a.allTime.unpaidTotal);
+
+      renderCharts();
+    }
+
+    function renderCharts() {
+      const ctxFlow = document.getElementById('weeklyCashflowChart');
+      const ctxCat = document.getElementById('serviceCategoryChart');
+      if (!ctxFlow || !ctxCat) return;
+
+      const weekMap = {};
+      [...STATE.cashbook].reverse().forEach(row => {
+        const wk = row.ISO_Week || getISOWeekString(new Date(row.Date || Date.now()));
+        if (!weekMap[wk]) weekMap[wk] = { inflow: 0, outflow: 0 };
+        weekMap[wk].inflow += Number(row.Inflow) || 0;
+        weekMap[wk].outflow += Number(row.Outflow) || 0;
+      });
+
+      const weeks = Object.keys(weekMap).slice(-6);
+      if (!weeks.length) weeks.push(getISOWeekString(new Date()));
+
+      const inflows = weeks.map(w => weekMap[w]?.inflow || 0);
+      const outflows = weeks.map(w => weekMap[w]?.outflow || 0);
+      const profits = weeks.map(w => (weekMap[w]?.inflow || 0) - (weekMap[w]?.outflow || 0));
+
+      if (STATE.charts.cashflow) STATE.charts.cashflow.destroy();
+      STATE.charts.cashflow = new Chart(ctxFlow, {
+        type: 'bar',
+        data: {
+          labels: weeks,
+          datasets: [
+            { label: 'Inflow', data: inflows, backgroundColor: 'rgba(16, 185, 129, 0.75)', borderRadius: 6 },
+            { label: 'Outflow', data: outflows, backgroundColor: 'rgba(244, 63, 94, 0.75)', borderRadius: 6 },
+            { type: 'line', label: 'Net Profit', data: profits, borderColor: '#3b82f6', borderWidth: 2.5, tension: 0.35 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
+          scales: {
+            x: { grid: { color: 'rgba(148,163,184,0.08)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 11 } } },
+            y: { grid: { color: 'rgba(148,163,184,0.08)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 11 } } }
+          }
+        }
+      });
+
+      const breakdown = STATE.analytics?.allTime?.serviceBreakdown || {};
+      const entries = Object.entries(breakdown).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      if (STATE.charts.category) STATE.charts.category.destroy();
+      STATE.charts.category = new Chart(ctxCat, {
+        type: 'doughnut',
+        data: {
+          labels: entries.length ? entries.map(e => e[0]) : ['No Revenue Yet'],
+          datasets: [{
+            data: entries.length ? entries.map(e => e[1]) : [1],
+            backgroundColor: entries.length
+              ? ['#10b981', '#3b82f6', '#f59e0b', '#8b5cf6', '#06b6d4', '#ec4899']
+              : ['rgba(51,65,85,0.5)'],
+            borderColor: '#0f172a',
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '66%',
+          plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { size: 11 } } } }
+        }
+      });
+    }
+
+    /* ======================================================================= */
+    /* ADMIN WEEKLY BI & REPORTS (#admin-weekly-reports-dashboard)             */
+    /* ======================================================================= */
+    function renderAdminWeeklyBI() {
+      if (!STATE.analytics) recomputeLocalAnalytics();
+      const a = STATE.analytics;
+      const tw = a.thisWeek;
+      const lw = a.lastWeek;
+
+      const calcDelta = (cur, prev) => {
+        if (!prev || prev === 0) return cur > 0 ? '+100% vs prev wk' : '0% vs prev wk';
+        const pct = (((cur - prev) / prev) * 100).toFixed(1);
+        return `${Number(pct) >= 0 ? '+' : ''}${pct}% vs prev wk`;
+      };
+
+      document.getElementById('wowDeltaCards').innerHTML = `
+        <div class="glass-card rounded-2xl p-5">
+          <div class="text-xs font-semibold uppercase text-slate-400">This Week Inflow</div>
+          <div class="text-2xl font-extrabold font-mono text-emerald-400 mt-1">${formatMoney(tw.inflow)}</div>
+          <div class="text-xs text-slate-400 mt-1 font-mono">${calcDelta(tw.inflow, lw.inflow)} (${formatMoney(lw.inflow)})</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="text-xs font-semibold uppercase text-slate-400">This Week Net Profit</div>
+          <div class="text-2xl font-extrabold font-mono text-blue-300 mt-1">${formatMoney(tw.netProfit)}</div>
+          <div class="text-xs text-slate-400 mt-1 font-mono">${calcDelta(tw.netProfit, lw.netProfit)} • Margin ${tw.margin}%</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="text-xs font-semibold uppercase text-slate-400">Top Revenue Service</div>
+          <div class="text-lg font-extrabold text-white mt-1 truncate">${escapeHtml(tw.topService)}</div>
+          <div class="text-xs text-amber-300 mt-1 font-mono">${formatMoney(tw.topServiceAmount)}</div>
+        </div>
+      `;
+
+      document.getElementById('biInsightsList').innerHTML = (a.insights || []).map(txt => `
+        <div class="p-3 rounded-2xl bg-slate-900/75 border border-slate-800 text-xs text-slate-200 flex items-start gap-2.5">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+          <span>${escapeHtml(txt)}</span>
+        </div>
+      `).join('');
+
+      const breakdown = a.allTime?.serviceBreakdown || {};
+      const totalRev = Object.values(breakdown).reduce((s, n) => s + (Number(n) || 0), 0);
+      const sortedServices = Object.entries(breakdown).sort((x, y) => y[1] - x[1]);
+
+      document.getElementById('serviceProgressBars').innerHTML = sortedServices.length
+        ? sortedServices.map(([srv, amt]) => {
+            const pct = totalRev > 0 ? Math.min(100, Math.round((amt / totalRev) * 100)) : 0;
+            return `
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs">
+                  <span class="font-semibold text-slate-200 truncate pr-2">${escapeHtml(srv)}</span>
+                  <span class="font-mono text-emerald-300 shrink-0">${formatMoney(amt)} (${pct}%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full bg-gradient-to-r from-blue-500 to-emerald-400" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<p class="text-xs text-slate-400">No service revenue recorded yet.</p>`;
+
+      const archive = STATE.weeklyHistory || [];
+      document.getElementById('weeklyArchiveCount').textContent = `${archive.length} report${archive.length === 1 ? '' : 's'}`;
+      const tbody = document.getElementById('weeklyArchiveBody');
+      tbody.innerHTML = archive.length
+        ? archive.map(r => `
+            <tr class="hover:bg-slate-800/40">
+              <td class="py-3 px-4 font-mono font-semibold text-blue-300">${escapeHtml(r.Week_ID || '')}</td>
+              <td class="py-3 px-4 font-mono text-slate-400">${String(r.Week_Range || '').slice(0, 10)}</td>
+              <td class="py-3 px-4 text-right font-mono text-emerald-400">${formatMoney(r.Total_Inflow)}</td>
+              <td class="py-3 px-4 text-right font-mono text-rose-400">${formatMoney(r.Total_Outflow)}</td>
+              <td class="py-3 px-4 text-right font-mono font-bold text-white">${formatMoney(r.Net_Profit)}</td>
+              <td class="py-3 px-4 font-mono text-slate-300">${escapeHtml(r['Profit_Margin_%'] || '')}</td>
+              <td class="py-3 px-4 text-slate-200">${escapeHtml(r.Top_Revenue_Service || 'N/A')}</td>
+              <td class="py-3 px-4 text-slate-400 max-w-xs truncate" title="${escapeHtml(r.AI_Business_Insights || '')}">${escapeHtml(r.AI_Business_Insights || '')}</td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="8" class="py-8 text-center text-slate-500">No archived weekly reports yet.</td></tr>`;
+
+      lucide.createIcons();
+    }
+
+    function buildWeeklySummaryText() {
+      const a = STATE.analytics;
+      const w = a.thisWeek;
+      return [
+        `${STATE.businessInfo.businessName} — Weekly Report (${a.currentWeek})`,
+        `Inflow: ${formatMoney(w.inflow)} | Outflow: ${formatMoney(w.outflow)} | Net Profit: ${formatMoney(w.netProfit)} (${w.margin}%)`,
+        `Top Service: ${w.topService} (${formatMoney(w.topServiceAmount)}) | Unpaid: ${formatMoney(a.allTime.unpaidTotal)}`,
+        ...(a.insights || []).map(i => `- ${i}`)
+      ].join('\n');
+    }
+
+    function copyWeeklySummary() {
+      copyTextToClipboard(buildWeeklySummaryText(), 'Weekly summary copied!');
+    }
+
+    function printWeeklyReportView() {
+      document.body.classList.add('printing-report');
+      window.print();
+      setTimeout(() => document.body.classList.remove('printing-report'), 500);
+    }
+
+    async function triggerWeeklyEmailReport() {
+      if (STATE.sandbox) {
+        STATE.weeklyHistory.unshift({
+          Week_ID: STATE.analytics.currentWeek,
+          Week_Range: new Date().toISOString().split('T')[0],
+          Total_Inflow: STATE.analytics.thisWeek.inflow,
+          Total_Outflow: STATE.analytics.thisWeek.outflow,
+          Net_Profit: STATE.analytics.thisWeek.netProfit,
+          'Profit_Margin_%': STATE.analytics.thisWeek.margin + '%',
+          Top_Revenue_Service: STATE.analytics.thisWeek.topService,
+          AI_Business_Insights: (STATE.analytics.insights || []).join(' | ')
+        });
+        renderAdminWeeklyBI();
+        showToast('Sandbox: Weekly report added to archive.', 'success');
+        return;
+      }
+
+      const btn = document.getElementById('triggerReportBtn');
+      btn.disabled = true;
+      try {
+        const res = await apiPost('runWeeklyReportNow', {});
+        if (res.status === 'success') {
+          showToast('Weekly report generated & emailed!', 'success');
+          await refreshAllData();
+        } else {
+          throw new Error(res.message || 'Failed to generate report');
+        }
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* ======================================================================= */
+    /* 5-COLUMN CASHBOOK & RECEIPTS                                          */
+    /* ======================================================================= */
+    document.getElementById('cashbookForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const dateVal = document.getElementById('cbDate').value;
+      const particulars = document.getElementById('cbParticulars').value.trim();
+      const category = document.getElementById('cbCategory').value;
+      const inflow = parseFloat(document.getElementById('cbInflow').value) || 0;
+      const outflow = parseFloat(document.getElementById('cbOutflow').value) || 0;
+      const paymentMethod = document.getElementById('cbMethod').value;
+      const status = document.getElementById('cbStatus').value;
+
+      if (inflow === 0 && outflow === 0) {
+        showToast('Enter an Inflow or Outflow amount.', 'warning');
+        return;
+      }
+
+      const jobId = `JOB-${dateVal.replace(/-/g, '').slice(2)}-${Math.floor(100 + Math.random() * 900)}`;
+      const isoWeek = getISOWeekString(new Date(dateVal));
+      const actor = STATE.user?.email || 'User';
+
+      const payload = { jobId, date: dateVal, particulars, category, inflow, outflow, paymentMethod, status };
+      const row = {
+        Job_ID: jobId,
+        Date: dateVal,
+        Particulars: particulars,
+        Category: category,
+        Inflow: inflow,
+        Outflow: outflow,
+        Payment_Method: paymentMethod,
+        Status: status,
+        ISO_Week: isoWeek,
+        Logged_By: actor,
+        _offlinePending: false
+      };
+
+      document.getElementById('cbParticulars').value = '';
+      document.getElementById('cbInflow').value = '';
+      document.getElementById('cbOutflow').value = '';
+
+      if (STATE.sandbox) {
+        STATE.cashbook.unshift(row);
+        recomputeLocalAnalytics();
+        renderAllWorkspaceViews();
+        showToast(`Logged ${jobId} in Sandbox`, 'success');
+        return;
+      }
+
+      if (!navigator.onLine) {
+        queueOfflineCashbook(payload, row);
+        return;
+      }
+
+      try {
+        const res = await apiPost('addCashbook', payload);
+        if (res.status === 'success') {
+          row.Job_ID = res.jobId || jobId;
+          STATE.cashbook.unshift(row);
+          recomputeLocalAnalytics();
+          renderAllWorkspaceViews();
+          showToast(`Saved ${row.Job_ID} to Cashbook`, 'success');
+        } else {
+          throw new Error(res.message || 'Save failed');
+        }
+      } catch (_) {
+        queueOfflineCashbook(payload, row);
+      }
+    });
+
+    function queueOfflineCashbook(payload, row) {
+      row._offlinePending = true;
+      STATE.offlineQueue.push(payload);
+      localStorage.setItem(STORAGE_KEYS.OFFLINE_QUEUE, JSON.stringify(STATE.offlineQueue));
+      STATE.cashbook.unshift(row);
+      updateQueueBadges();
+      recomputeLocalAnalytics();
+      renderAllWorkspaceViews();
+      showToast(`Queued offline (${STATE.offlineQueue.length} pending)`, 'warning');
+    }
+
+    async function syncOfflineQueue() {
+      if (!STATE.offlineQueue.length || !navigator.onLine) return;
+      try {
+        const res = await apiPost('syncOfflineBatch', { entries: STATE.offlineQueue });
+        if (res.status === 'success') {
+          STATE.offlineQueue = [];
+          localStorage.setItem(STORAGE_KEYS.OFFLINE_QUEUE, '[]');
+          updateQueueBadges();
+          showToast('Offline entries synced!', 'success');
+          await refreshAllData();
+        }
+      } catch (err) {
+        showToast('Sync error: ' + err.message, 'error');
+      }
+    }
+
+    function updateQueueBadges() {
+      const n = STATE.offlineQueue.length;
+      const topBtn = document.getElementById('syncQueueBtn');
+      const sideBadge = document.getElementById('sidebarQueueBadge');
+      const mobDot = document.getElementById('mobileQueueDot');
+      if (n > 0) {
+        topBtn.classList.remove('hidden');
+        document.getElementById('queueCountText').textContent = n;
+        sideBadge.classList.remove('hidden');
+        sideBadge.textContent = n;
+        mobDot.classList.remove('hidden');
+      } else {
+        topBtn.classList.add('hidden');
+        sideBadge.classList.add('hidden');
+        mobDot.classList.add('hidden');
+      }
+    }
+
+    function renderCashbookTable() {
+      const tbody = document.getElementById('cashbookTableBody');
+      const q = (document.getElementById('cbSearchInput').value || '').toLowerCase();
+      const stFilter = document.getElementById('cbFilterStatus').value;
+
+      let running = 0;
+      const balMap = {};
+      [...STATE.cashbook].reverse().forEach(r => {
+        running += (Number(r.Inflow) || 0) - (Number(r.Outflow) || 0);
+        balMap[r.Job_ID] = running;
+      });
+      document.getElementById('cashbookRunningBal').textContent = formatMoney(running);
+
+      const filtered = STATE.cashbook.filter(r => {
+        const matchQ =
+          String(r.Particulars || '').toLowerCase().includes(q) ||
+          String(r.Job_ID || '').toLowerCase().includes(q) ||
+          String(r.Logged_By || '').toLowerCase().includes(q);
+        const matchSt = stFilter === 'ALL' || String(r.Status) === stFilter;
+        return matchQ && matchSt;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-500">No cashbook entries found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const inc = Number(r.Inflow) || 0;
+        const exp = Number(r.Outflow) || 0;
+        const isPaid = String(r.Status).toLowerCase() === 'paid';
+        return `
+          <tr class="hover:bg-slate-800/40">
+            <td class="py-3 px-4 whitespace-nowrap">
+              <div class="font-mono text-slate-200">${String(r.Date || '').slice(0, 10)}</div>
+              <div class="font-mono text-[10px] text-slate-500">${escapeHtml(r.Job_ID)}${r._offlinePending ? ' • QUEUED' : ''}</div>
+            </td>
+            <td class="py-3 px-4 max-w-xs">
+              <div class="font-semibold text-white truncate">${escapeHtml(r.Particulars)}</div>
+              <div class="text-[10px] text-slate-400 font-mono">${escapeHtml(r.Logged_By || 'Staff')} • ${escapeHtml(r.Payment_Method || 'Cash')}</div>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[11px]">${escapeHtml(r.Category)}</span>
+            </td>
+            <td class="py-3 px-4 text-right font-mono tabular-nums font-semibold text-emerald-400">${inc > 0 ? formatMoney(inc) : '—'}</td>
+            <td class="py-3 px-4 text-right font-mono tabular-nums font-semibold text-rose-400">${exp > 0 ? formatMoney(exp) : '—'}</td>
+            <td class="py-3 px-4 text-right font-mono tabular-nums text-slate-200">${formatMoney(balMap[r.Job_ID] ?? 0)}</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isPaid ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'}">${escapeHtml(r.Status || 'Paid')}</span>
+            </td>
+            <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+              ${!isPaid && inc > 0 ? `<button onclick="markJobPaid('${escapeJs(r.Job_ID)}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-[11px] font-semibold">Mark Paid</button>` : ''}
+              ${inc > 0 ? `<button onclick="openReceiptModal('${escapeJs(r.Job_ID)}')" class="px-2.5 py-1 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 text-[11px] font-semibold">Receipt</button>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function markJobPaid(jobId) {
+      const target = STATE.cashbook.find(r => r.Job_ID === jobId);
+      if (!target) return;
+      target.Status = 'Paid';
+      recomputeLocalAnalytics();
+      renderAllWorkspaceViews();
+      if (!STATE.sandbox) {
+        try { await apiPost('updatePaymentStatus', { jobId, status: 'Paid' }); } catch (_) {}
+      }
+      showToast(`${jobId} marked Paid.`, 'success');
+    }
+
+    function openReceiptModal(jobId) {
+      const r = STATE.cashbook.find(x => x.Job_ID === jobId);
+      if (!r) return;
+      STATE.activeReceipt = r;
+      applyBrandLogos();
+      document.getElementById('recJobId').textContent = r.Job_ID;
+      document.getElementById('recDate').textContent = String(r.Date || '').slice(0, 10);
+      document.getElementById('recCategory').textContent = r.Category;
+      document.getElementById('recMethod').textContent = r.Payment_Method || 'Cash';
+      document.getElementById('recStatus').textContent = String(r.Status || 'Paid').toUpperCase();
+      document.getElementById('recActor').textContent = r.Logged_By || '';
+      document.getElementById('recParticulars').textContent = r.Particulars;
+      document.getElementById('recAmount').textContent = formatMoney(Number(r.Inflow) || 0);
+      openModal('receiptModal');
+    }
+
+    function printReceiptView() {
+      document.body.classList.add('printing-receipt');
+      window.print();
+      setTimeout(() => document.body.classList.remove('printing-receipt'), 600);
+    }
+
+    function shareReceiptWhatsApp() {
+      const r = STATE.activeReceipt;
+      if (!r) return;
+      const txt = [
+        `*${String(STATE.businessInfo.businessName).toUpperCase()} — RECEIPT*`,
+        `ID: *${r.Job_ID}*`,
+        `Date: ${String(r.Date || '').slice(0, 10)}`,
+        `Service: ${r.Category}`,
+        `Particulars: ${r.Particulars}`,
+        `Amount: *${formatMoney(Number(r.Inflow) || 0)}*`,
+        `Status: *${String(r.Status || 'Paid').toUpperCase()}*`
+      ].join('\n');
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    /* ======================================================================= */
+    /* SHOWCASE MANAGER (#tab-showcase)                                        */
+    /* ======================================================================= */
+    document.getElementById('addExecutedJobForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        date: document.getElementById('ejDate').value,
+        jobTitle: document.getElementById('ejTitle').value.trim(),
+        category: document.getElementById('ejCategory').value,
+        clientOrSector: document.getElementById('ejClient').value.trim(),
+        showToVisitors: document.getElementById('ejVisible').value,
+        summary: document.getElementById('ejSummary').value.trim(),
+        proofUrl: document.getElementById('ejProofUrl').value.trim()
+      };
+
+      if (STATE.sandbox) {
+        STATE.portfolio.unshift({
+          Job_Item_ID: 'EXP-' + Math.floor(1000 + Math.random() * 9000),
+          Date: payload.date,
+          Job_Title: payload.jobTitle,
+          Category: payload.category,
+          Client_Or_Sector: payload.clientOrSector || 'Client Work',
+          Summary: payload.summary,
+          Proof_URL: payload.proofUrl,
+          Show_To_Visitors: payload.showToVisitors,
+          Uploaded_By: STATE.user.email
+        });
+        renderShowcaseManager();
+        e.target.reset();
+        document.getElementById('ejDate').value = new Date().toISOString().split('T')[0];
+        showToast('Executed job published in Sandbox!', 'success');
+        return;
+      }
+
+      try {
+        const res = await apiPost('addExecutedJob', payload);
+        if (res.status === 'success') {
+          e.target.reset();
+          document.getElementById('ejDate').value = new Date().toISOString().split('T')[0];
+          showToast('Executed job published!', 'success');
+          await refreshAllData();
+        } else {
+          throw new Error(res.message);
+        }
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    function renderShowcaseManager() {
+      const grid = document.getElementById('showcaseManagerGrid');
+      if (!STATE.portfolio.length) {
+        grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-xs text-slate-400">No executed jobs in portfolio yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = STATE.portfolio.map(j => {
+        const visible = String(j.Show_To_Visitors).toLowerCase() === 'yes' || j.Show_To_Visitors === true;
+        const nextFlag = visible ? 'No' : 'Yes';
+        return `
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-blue-500/15 text-blue-300 text-[11px] font-semibold">${escapeHtml(j.Category)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${visible ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 text-slate-400'}">${visible ? 'Public' : 'Hidden'}</span>
+              </div>
+              <h4 class="text-sm font-bold text-white">${escapeHtml(j.Job_Title)}</h4>
+              <p class="text-[11px] text-slate-400">${escapeHtml(j.Client_Or_Sector || '')} • ${String(j.Date || '').slice(0, 10)}</p>
+              <p class="text-xs text-slate-300">${escapeHtml(j.Summary || '')}</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between">
+              <span class="text-[10px] font-mono text-slate-500">${escapeHtml(j.Job_Item_ID)}</span>
+              <button onclick="toggleJobVisibility('${escapeJs(j.Job_Item_ID)}', '${nextFlag}')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition">
+                ${visible ? 'Hide from Visitors' : 'Show to Visitors'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function toggleJobVisibility(jobItemId, showToVisitors) {
+      const item = STATE.portfolio.find(x => x.Job_Item_ID === jobItemId);
+      if (item) item.Show_To_Visitors = showToVisitors;
+      renderShowcaseManager();
+
+      if (!STATE.sandbox) {
+        try {
+          const res = await apiPost('toggleJobVisibility', { jobItemId, showToVisitors });
+          if (res.status === 'success') {
+            showToast(`Visibility set to ${showToVisitors}`, 'success');
+            await refreshAllData();
+          }
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      } else {
+        showToast(`Visibility set to ${showToVisitors}`, 'success');
+      }
+    }
+
+    /* ======================================================================= */
+    /* WORKS & DRIVE VAULT (#tab-vault)                                        */
+    /* ======================================================================= */
+    function handleFileSelect(input) {
+      if (input.files && input.files[0]) {
+        const f = input.files[0];
+        document.getElementById('selectedFileName').textContent = `${f.name} (${(f.size / (1024 * 1024)).toFixed(2)} MB)`;
+      }
+    }
+
+    document.getElementById('uploadFileForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('driveFileInput');
+      if (!inp.files || !inp.files[0]) return;
+      const file = inp.files[0];
+      const clientName = document.getElementById('uploadClientName').value.trim();
+      const category = document.getElementById('uploadCategory').value;
+      const btn = document.getElementById('uploadSubmitBtn');
+      btn.disabled = true;
+
+      try {
+        if (STATE.sandbox) {
+          STATE.links.unshift({
+            Link_ID: 'LNK-' + Math.floor(1000 + Math.random() * 9000),
+            Date: new Date().toISOString().split('T')[0],
+            Title: file.name,
+            Category: category,
+            URL: 'https://drive.google.com',
+            Client_Notes: clientName ? `Client: ${clientName}` : 'Sandbox Upload',
+            Status: 'Ready',
+            Added_By: STATE.user.email
+          });
+          renderVaultGrid();
+          closeModal('uploadFileModal');
+          e.target.reset();
+          document.getElementById('selectedFileName').textContent = 'Click to select a file to upload';
+          showToast('File logged in Sandbox Vault', 'success');
+          return;
+        }
+
+        const base64Data = await readFileAsBase64(file);
+        const res = await apiPost('uploadFile', {
+          base64Data,
+          fileName: file.name,
+          mimeType: file.type || 'application/octet-stream',
+          clientName,
+          category
+        });
+        if (res.status === 'success') {
+          closeModal('uploadFileModal');
+          e.target.reset();
+          document.getElementById('selectedFileName').textContent = 'Click to select a file to upload';
+          showToast('Uploaded to Google Drive!', 'success');
+          await refreshAllData();
+        } else {
+          throw new Error(res.message);
+        }
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('addLinkForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        title: document.getElementById('linkTitle').value.trim(),
+        url: document.getElementById('linkUrl').value.trim(),
+        category: document.getElementById('linkCategory').value,
+        status: document.getElementById('linkStatus').value,
+        clientNotes: document.getElementById('linkNotes').value.trim()
+      };
+
+      if (STATE.sandbox) {
+        STATE.links.unshift({
+          Link_ID: 'LNK-' + Math.floor(1000 + Math.random() * 9000),
+          Date: new Date().toISOString().split('T')[0],
+          Title: payload.title,
+          Category: payload.category,
+          URL: payload.url,
+          Client_Notes: payload.clientNotes,
+          Status: payload.status,
+          Added_By: STATE.user.email
+        });
+        renderVaultGrid();
+        closeModal('addLinkModal');
+        e.target.reset();
+        showToast('Link saved!', 'success');
+        return;
+      }
+
+      try {
+        const res = await apiPost('addLink', payload);
+        if (res.status === 'success') {
+          closeModal('addLinkModal');
+          e.target.reset();
+          showToast('Link saved to Google Sheets!', 'success');
+          await refreshAllData();
+        } else {
+          throw new Error(res.message);
+        }
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    function renderVaultGrid() {
+      const grid = document.getElementById('vaultGrid');
+      const cat = document.getElementById('vaultCategoryFilter').value;
+      const q = (document.getElementById('vaultSearchInput').value || '').toLowerCase();
+
+      const items = STATE.links.filter(item => {
+        const matchCat = cat === 'ALL' || item.Category === cat;
+        const matchQ = String(item.Title || '').toLowerCase().includes(q) || String(item.Client_Notes || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-xs text-slate-400">No links or files match your filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => `
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-blue-500/15 text-blue-300 text-[11px] font-semibold">${escapeHtml(item.Category || 'General')}</span>
+              <span class="text-[10px] font-mono text-slate-400">${escapeHtml(item.Status || 'Active')}</span>
+            </div>
+            <h4 class="text-sm font-bold text-white truncate">${escapeHtml(item.Title)}</h4>
+            <p class="text-xs text-slate-400 mt-1.5 line-clamp-2">${escapeHtml(item.Client_Notes || 'No notes')}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+            <span class="text-[10px] font-mono text-slate-500 truncate">${escapeHtml(item.Added_By || '')}</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="copyTextToClipboard('${escapeJs(item.URL)}', 'URL copied!')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200">Copy</button>
+              <a href="${escapeHtml(item.URL)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/35 text-xs font-semibold text-blue-300">Open</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ======================================================================= */
+    /* AI PROMPT VAULT (#tab-prompts)                                          */
+    /* ======================================================================= */
+    document.getElementById('addPromptForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        title: document.getElementById('promptTitle').value.trim(),
+        category: document.getElementById('promptCategory').value,
+        targetAi: document.getElementById('promptTargetAi').value,
+        promptText: document.getElementById('promptText').value.trim(),
+        notes: document.getElementById('promptNotes').value.trim()
+      };
+
+      if (STATE.sandbox) {
+        STATE.prompts.unshift({
+          Prompt_ID: 'PRM-' + Math.floor(1000 + Math.random() * 9000),
+          Title: payload.title,
+          Category: payload.category,
+          Target_AI: payload.targetAi,
+          Prompt_Text: payload.promptText,
+          Notes: payload.notes
+        });
+        renderPromptsGrid();
+        closeModal('addPromptModal');
+        e.target.reset();
+        showToast('Prompt saved!', 'success');
+        return;
+      }
+
+      try {
+        const res = await apiPost('addPrompt', payload);
+        if (res.status === 'success') {
+          closeModal('addPromptModal');
+          e.target.reset();
+          showToast('Prompt saved to Google Sheets!', 'success');
+          await refreshAllData();
+        } else {
+          throw new Error(res.message);
+        }
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    function renderPromptsGrid() {
+      const grid = document.getElementById('promptsGrid');
+      const cat = document.getElementById('promptCategoryFilter').value;
+      const q = (document.getElementById('promptSearchInput').value || '').toLowerCase();
+
+      const list = STATE.prompts.filter(p => {
+        const matchCat = cat === 'ALL' || p.Category === cat;
+        const matchQ = String(p.Title || '').toLowerCase().includes(q) || String(p.Prompt_Text || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-xs text-slate-400">No prompts match your filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const safeRaw = escapeJs(p.Prompt_Text || '');
+        return `
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-amber-500/15 text-amber-300 text-[11px] font-semibold">${escapeHtml(p.Category || 'General')}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 text-[10px] font-mono font-bold">${escapeHtml(p.Target_AI || 'Gemini')}</span>
+              </div>
+              <h4 class="text-sm font-bold text-white mb-2">${escapeHtml(p.Title)}</h4>
+              <div class="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800 text-xs text-slate-300 max-h-36 overflow-y-auto whitespace-pre-wrap">${formatPromptVariables(escapeHtml(p.Prompt_Text || ''))}</div>
+              ${p.Notes ? `<p class="text-[11px] text-slate-400 mt-2">${escapeHtml(p.Notes)}</p>` : ''}
+            </div>
+            <div class="pt-3 border-t border-slate-800/80 grid grid-cols-2 gap-2">
+              <button onclick="copyTextToClipboard('${safeRaw}', 'Prompt copied!')" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white">Copy Prompt</button>
+              <button onclick="copyAndLaunchGemini('${safeRaw}')" class="py-2 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-500 hover:to-emerald-500 text-xs font-bold text-white">Copy & Gemini</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyAndLaunchGemini(rawText) {
+      copyTextToClipboard(rawText, 'Copied! Opening Gemini...');
+      setTimeout(() => window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer'), 300);
+    }
+
+    /* ======================================================================= */
+    /* STAFF ACCOUNTS & ACCESS CONTROL (#tab-staff)                            */
+    /* ======================================================================= */
+    document.getElementById('createStaffForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        fullName: document.getElementById('stFullName').value.trim(),
+        email: document.getElementById('stEmail').value.trim().toLowerCase(),
+        password: document.getElementById('stPassword').value,
+        role: document.getElementById('stRole').value,
+        assignedDesk: document.getElementById('stDesk').value.trim()
+      };
+
+      if (STATE.sandbox) {
+        STATE.staff.push({
+          Staff_ID: (payload.role === 'Admin' ? 'USR-ADM-' : 'USR-STF-') + Math.floor(1000 + Math.random() * 9000),
+          Full_Name: payload.fullName,
+          Email: payload.email,
+          Role: payload.role,
+          Assigned_Desk: payload.assignedDesk,
+          Status: 'Active'
+        });
+        renderStaffTable();
+        e.target.reset();
+        document.getElementById('stDesk').value = 'Front Desk';
+        showToast('Staff account created in Sandbox!', 'success');
+        return;
+      }
+
+      try {
+        const res = await apiPost('createStaff', payload);
+        if (res.status === 'success') {
+          e.target.reset();
+          document.getElementById('stDesk').value = 'Front Desk';
+          showToast('Staff account created!', 'success');
+          await refreshAllData();
+        } else {
+          throw new Error(res.message);
+        }
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    function renderStaffTable() {
+      const tbody = document.getElementById('staffTableBody');
+      if (!STATE.staff.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500">No staff accounts found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = STATE.staff.map(s => {
+        const active = String(s.Status || 'Active').toLowerCase() === 'active';
+        const nextStatus = active ? 'Suspended' : 'Active';
+        return `
+          <tr class="hover:bg-slate-800/40">
+            <td class="py-3 px-4">
+              <div class="font-bold text-white">${escapeHtml(s.Full_Name)}</div>
+              <div class="font-mono text-[10px] text-slate-500">${escapeHtml(s.Staff_ID)}</div>
+            </td>
+            <td class="py-3 px-4 font-mono text-slate-300">${escapeHtml(s.Email)}</td>
+            <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-lg bg-blue-500/15 text-blue-300 text-[11px] font-semibold">${escapeHtml(s.Role)}</span></td>
+            <td class="py-3 px-4 text-slate-300">${escapeHtml(s.Assigned_Desk || 'Front Desk')}</td>
+            <td class="py-3 px-4">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${active ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'}">${escapeHtml(s.Status || 'Active')}</span>
+            </td>
+            <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
+              <button onclick="toggleStaffStatus('${escapeJs(s.Staff_ID)}', '${nextStatus}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-white">
+                ${active ? 'Suspend' : 'Activate'}
+              </button>
+              <button onclick="openResetPasswordModal('${escapeJs(s.Staff_ID)}', '${escapeJs(s.Full_Name)}')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-[11px] font-semibold text-amber-300">
+                Reset Password
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function toggleStaffStatus(staffId, status) {
+      const target = STATE.staff.find(x => x.Staff_ID === staffId);
+      if (target) target.Status = status;
+      renderStaffTable();
+      if (!STATE.sandbox) {
+        try {
+          const res = await apiPost('updateStaffStatus', { staffId, status });
+          if (res.status === 'success') {
+            showToast(`Account ${status}`, 'success');
+            await refreshAllData();
+          }
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      } else {
+        showToast(`Account ${status}`, 'success');
+      }
+    }
+
+    function openResetPasswordModal(staffId, fullName) {
+      document.getElementById('resetStaffId').value = staffId;
+      document.getElementById('resetStaffLabel').textContent = `Account: ${fullName} (${staffId})`;
+      document.getElementById('resetNewPassword').value = '';
+      openModal('resetPassModal');
+    }
+
+    document.getElementById('resetPassForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const staffId = document.getElementById('resetStaffId').value;
+      const newPassword = document.getElementById('resetNewPassword').value;
+
+      if (STATE.sandbox) {
+        closeModal('resetPassModal');
+        showToast('Password updated in Sandbox!', 'success');
+        return;
+      }
+
+      try {
+        const res = await apiPost('resetStaffPassword', { staffId, newPassword });
+        if (res.status === 'success') {
+          closeModal('resetPassModal');
+          showToast('Password reset successfully!', 'success');
+        } else {
+          throw new Error(res.message);
+        }
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    /* ======================================================================= */
+    /* ANALYTICS & SANDBOX DATA                                                */
+    /* ======================================================================= */
+    function recomputeLocalAnalytics() {
+      const currentWeek = getISOWeekString(new Date());
+      const prevDate = new Date();
+      prevDate.setDate(prevDate.getDate() - 7);
+      const lastWeek = getISOWeekString(prevDate);
+
+      const summarize = (filterFn) => {
+        let inflow = 0, outflow = 0, unpaidTotal = 0, jobCount = 0;
+        const serviceBreakdown = {};
+        const expenseBreakdown = {};
+
+        STATE.cashbook.filter(filterFn).forEach(r => {
+          const inc = Number(r.Inflow) || 0;
+          const exp = Number(r.Outflow) || 0;
+          const cat = r.Category || 'Typing / Printing';
+          inflow += inc;
+          outflow += exp;
+          if (inc > 0) {
+            jobCount++;
+            serviceBreakdown[cat] = (serviceBreakdown[cat] || 0) + inc;
+          }
+          if (exp > 0) {
+            expenseBreakdown[cat] = (expenseBreakdown[cat] || 0) + exp;
+          }
+          if (String(r.Status).toLowerCase() !== 'paid' && inc > 0) {
+            unpaidTotal += inc;
+          }
+        });
+
+        const netProfit = inflow - outflow;
+        const margin = inflow > 0 ? Number(((netProfit / inflow) * 100).toFixed(1)) : 0;
+
+        let topService = 'N/A', topServiceAmount = 0;
+        Object.entries(serviceBreakdown).forEach(([k, v]) => {
+          if (v > topServiceAmount) { topService = k; topServiceAmount = v; }
+        });
+
+        let topExpense = 'N/A', topExpenseAmount = 0;
+        Object.entries(expenseBreakdown).forEach(([k, v]) => {
+          if (v > topExpenseAmount) { topExpense = k; topExpenseAmount = v; }
+        });
+
+        return { inflow, outflow, netProfit, margin, jobCount, unpaidTotal, topService, topServiceAmount, topExpense, topExpenseAmount, serviceBreakdown };
+      };
+
+      const thisWeek = summarize(r => (r.ISO_Week || getISOWeekString(new Date(r.Date))) === currentWeek);
+      const lastWeekStats = summarize(r => (r.ISO_Week || getISOWeekString(new Date(r.Date))) === lastWeek);
+      const allTime = summarize(() => true);
+
+      const insights = [];
+      if (thisWeek.inflow > lastWeekStats.inflow && lastWeekStats.inflow > 0) {
+        const g = (((thisWeek.inflow - lastWeekStats.inflow) / lastWeekStats.inflow) * 100).toFixed(1);
+        insights.push(`Revenue grew by +${g}% vs last week (${lastWeek}).`);
+      }
+      if (thisWeek.margin >= 50) {
+        insights.push(`Healthy ${thisWeek.margin}% net profit margin this week.`);
+      } else if (thisWeek.inflow > 0) {
+        insights.push(`Margin watch (${thisWeek.margin}%): check outflow in "${thisWeek.topExpense}".`);
+      }
+      if (allTime.unpaidTotal > 0) {
+        insights.push(`Action needed: ${formatMoney(allTime.unpaidTotal)} in unpaid balances.`);
+      }
+      if (thisWeek.topService !== 'N/A') {
+        insights.push(`Top service this week: "${thisWeek.topService}" (${formatMoney(thisWeek.topServiceAmount)}).`);
+      }
+      if (!insights.length) {
+        insights.push('Log cashbook transactions to generate automated business insights.');
+      }
+
+      STATE.analytics = { currentWeek, thisWeek, lastWeek: lastWeekStats, allTime, insights };
+    }
+
+    function loadSandboxWorkspaceData() {
+      const today = new Date().toISOString().split('T')[0];
+      const curWk = getISOWeekString(new Date());
+      const prevWk = getISOWeekString(new Date(Date.now() - 7 * 86400000));
+
+      STATE.cashbook = [
+        { Job_ID: 'JOB-261211-101', Date: today, Particulars: 'School Exam Paper Typesetting & Printing', Category: 'Typing / Printing', Inflow: 24000, Outflow: 0, Payment_Method: 'Bank Transfer', Status: 'Paid', ISO_Week: curWk, Logged_By: STATE.user.email },
+        { Job_ID: 'JOB-261211-102', Date: today, Particulars: 'A4 Reams & Laminating Pouches', Category: 'Computer Maintenance', Inflow: 0, Outflow: 11000, Payment_Method: 'Cash', Status: 'Paid', ISO_Week: curWk, Logged_By: STATE.user.email },
+        { Job_ID: 'JOB-261211-103', Date: today, Particulars: 'JAMB CAPS & O-Level Upload Batch', Category: 'JAMB Services', Inflow: 14500, Outflow: 0, Payment_Method: 'Cash', Status: 'Unpaid', ISO_Week: curWk, Logged_By: STATE.user.email },
+        { Job_ID: 'JOB-261204-088', Date: today, Particulars: 'Flyer & Poster Design Package', Category: 'Graphics Design', Inflow: 32000, Outflow: 5000, Payment_Method: 'POS', Status: 'Paid', ISO_Week: prevWk, Logged_By: 'staff@benzintegrateict.com' }
+      ];
+
+      STATE.portfolio = [...STATE.publicJobs];
+      STATE.links = [
+        { Link_ID: 'LNK-201', Date: today, Title: 'JAMB Official Portal', Category: 'JAMB Services', URL: 'https://www.jamb.gov.ng', Client_Notes: 'Daily candidate portal', Status: 'Active', Added_By: STATE.user.email }
+      ];
+      STATE.prompts = [
+        {
+          Prompt_ID: 'PRM-1001',
+          Title: 'Verbatim Document OCR & Typesetting',
+          Category: 'Typing / Printing',
+          Target_AI: 'Gemini',
+          Prompt_Text: 'Transcribe [ATTACHED DOCUMENT] verbatim without altering numbering, spelling, or punctuation. Format cleanly for [PAPER_SIZE] printing.',
+          Notes: 'Standard hub typesetting prompt'
+        }
+      ];
+      STATE.staff = [
+        { Staff_ID: 'USR-ADMIN-01', Full_Name: 'Benz Admin', Email: 'benzintegrateict@gmail.com', Role: 'Admin', Assigned_Desk: 'Main ICT Hub', Status: 'Active' },
+        { Staff_ID: 'USR-STF-02', Full_Name: 'Front Desk Staff', Email: 'staff@benzintegrateict.com', Role: 'Staff', Assigned_Desk: 'Front Desk', Status: 'Active' }
+      ];
+      STATE.weeklyHistory = [
+        {
+          Week_ID: prevWk,
+          Week_Range: today,
+          Total_Inflow: 32000,
+          Total_Outflow: 5000,
+          Net_Profit: 27000,
+          'Profit_Margin_%': '84.4%',
+          Top_Revenue_Service: 'Graphics Design',
+          AI_Business_Insights: 'Strong margin performance.'
+        }
+      ];
+      recomputeLocalAnalytics();
+    }
+
+    /* ======================================================================= */
+    /* SETTINGS, MODALS & UTILITIES                                            */
+    /* ======================================================================= */
+    function openSettingsModal() {
+      applyBrandLogos();
+      document.getElementById('settingsApiUrl').value = STATE.apiUrl;
+      document.getElementById('settingsSandbox').checked = STATE.sandbox;
+      openModal('settingsModal');
+    }
+
+    async function saveSettings() {
+      STATE.apiUrl = document.getElementById('settingsApiUrl').value.trim();
+      STATE.sandbox = document.getElementById('settingsSandbox').checked;
+      localStorage.setItem(STORAGE_KEYS.API_URL, STATE.apiUrl);
+      localStorage.setItem(STORAGE_KEYS.SANDBOX, String(STATE.sandbox));
+      closeModal('settingsModal');
+      if (STATE.user) {
+        if (STATE.sandbox) loadSandboxWorkspaceData();
+        saveSession(STATE.user, STATE.auth, STATE.sandbox);
+        await refreshAllData();
+      } else {
+        await loadPublicShowcase();
+      }
+      showToast('Settings saved!', 'success');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function updateNetworkBadge() {
+      const badge = document.getElementById('networkStatusBadge');
+      if (!badge) return;
+      if (navigator.onLine) {
+        badge.className = 'px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs font-semibold text-emerald-300 flex items-center gap-1.5';
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Online</span>`;
+      } else {
+        badge.className = 'px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs font-semibold text-rose-300 flex items-center gap-1.5';
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span><span>Offline</span>`;
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const styles = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+        error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+        warning: 'bg-amber-950/95 border-amber-500/50 text-amber-200',
+        info: 'bg-slate-900/95 border-blue-500/50 text-blue-200'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto p-3.5 rounded-2xl border backdrop-blur-md shadow-xl text-xs font-medium ${styles[type] || styles.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 250);
+      }, 3400);
+    }
+
+    function copyTextToClipboard(text, msg = 'Copied!') {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg, 'success')).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(msg, 'success'); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || '').split(',')[1] || '');
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function getWhatsAppNumber() {
+      const clean = String(STATE.businessInfo.phone || '07087079099').replace(/[^0-9]/g, '');
+      return clean.startsWith('0') ? '234' + clean.slice(1) : clean;
+    }
+
+    function formatMoney(num) {
+      const val = Number(num) || 0;
+      return `${STATE.businessInfo.currency || '₦'}${val.toLocaleString('en-NG', { maximumFractionDigits: 2 })}`;
+    }
+
+    function getISOWeekString(dateObj) {
+      const d = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+      return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+    }
+
+    function formatPromptVariables(escapedText) {
+      return escapedText.replace(/\[([^\]]+)\]/g, '<span class="prompt-var">[$1]</span>');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJs(str) {
+      return String(str ?? '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/\n/g, '\\n')
+        .replace(/\r/g, '');
+    }
+  </script>
+</body>
+</html>
